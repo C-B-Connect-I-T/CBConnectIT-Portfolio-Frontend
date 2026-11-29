@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  Tangled Tails: the game's page and support contact (#33). Draft by Claude, modelled on the Unearthed page.
+  Served at /tangledtails/; Play Console's "Website" field can link here. icon.png is the app icon
+  (iosApp/.../AppIcon-1024.png at 512 px). The store's feature graphic can go on top once #36 makes it.
+  The Google Play button only works once the app is public on Play.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tangled Tails</title>
+    <meta name="description" content="Roll the yarn, wake the cats. A colour-matching puzzle game in a cardboard box.">
+    <link rel="icon" href="icon.png">
+    <style>
+        :root {
+            --page: #f6ece0; --surface: #ffffff; --ink: #3a2a22; --ink-soft: #7a6253;
+            --accent: #c8602c; --on-accent: #ffffff; --line: #e6d5c2;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page: #1c1b30; --surface: #262443; --ink: #f1eadf; --ink-soft: #b7b0c8;
+                --accent: #f0a868; --on-accent: #1c1b30; --line: #3a3860;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; background: var(--page); color: var(--ink);
+            font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+        .title { display: flex; align-items: center; gap: 16px; margin: 0 0 8px; }
+        .title img { width: 80px; height: 80px; border-radius: 18px; }
+        h1 { font-size: 2rem; line-height: 1.15; margin: 0; }
+        .tagline { color: var(--ink-soft); margin: 2px 0 0; }
+        h2 { font-size: 1.25rem; margin: 36px 0 8px; }
+        .button {
+            display: inline-block; margin: 16px 0 8px; padding: 14px 24px; border-radius: 999px;
+            background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none;
+        }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; }
+        a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+        footer { color: var(--ink-soft); font-size: 0.9rem; margin-top: 48px; }
+    </style>
+</head>
+<body>
+<main>
+    <div class="title">
+        <img src="icon.png" width="80" height="80" alt="">
+        <div>
+            <h1>Tangled Tails</h1>
+            <p class="tagline">Roll the yarn, wake the cats</p>
+        </div>
+    </div>
+
+    <p>A box full of sleepy cats and a pile of yarn. Drop two-coloured balls of yarn into the box and line up four of
+        the same colour in a row or column to chase the cats out. Clear the box to win the level, room by room through
+        the house. Play Endless until the box overflows, or curl up in a calm nap at night.</p>
+
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.cbconnectit.tangledtails">Get it on Google Play</a>
+
+    <h2>Help and contact</h2>
+    <div class="card">
+        <p><strong>New phone?</strong> Your progress stays on your phone. Android's own backup brings it to a new phone
+            when backup is turned on in your phone's settings.</p>
+        <p><strong>Something else, or found a bug?</strong> Email
+            <a href="mailto:christiano.bolla@cb-connect-it.com">christiano.bolla@cb-connect-it.com</a>. Tell us your phone
+            model and, if you can, what you were doing when it happened.</p>
+    </div>
+
+    <h2>Privacy</h2>
+    <p>No accounts, no personal information asked, no ads. Read the <a href="privacy.html">privacy policy</a>.</p>
+
+    <footer>
+        Tangled Tails is made by C.B. Connect I.T. Google Play and the Google Play logo are trademarks of Google LLC.
+    </footer>
+</main>
+</body>
+</html>
