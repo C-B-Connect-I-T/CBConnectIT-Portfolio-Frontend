@@ -16,6 +16,7 @@ version = "0.1.0-SNAPSHOT"
 kobweb {
     app {
         globals.put("BASE_URL", System.getenv("BASE_URL") ?: "")
+        globals.put("ENVIRONMENT", System.getenv("ENVIRONMENT") ?: "development")
     }
 }
 
