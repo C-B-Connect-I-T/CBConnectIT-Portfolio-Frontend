@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box

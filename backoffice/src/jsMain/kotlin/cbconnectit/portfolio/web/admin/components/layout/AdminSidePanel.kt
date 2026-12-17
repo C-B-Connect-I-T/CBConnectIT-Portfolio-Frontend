@@ -5,7 +5,7 @@ import cbconnectit.portfolio.web.admin.components.AdminNavigationItems
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.utils.logoImage
 import com.materialkobweb.constants.Constants
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.Overflow
 import com.varabyte.kobweb.compose.css.OverscrollBehavior

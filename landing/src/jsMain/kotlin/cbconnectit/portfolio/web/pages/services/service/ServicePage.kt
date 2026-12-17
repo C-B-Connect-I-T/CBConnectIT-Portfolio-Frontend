@@ -13,7 +13,7 @@ import cbconnectit.portfolio.web.utils.format
 import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.FilledButton
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.Background
 import com.varabyte.kobweb.compose.css.BackgroundImage
 import com.varabyte.kobweb.compose.css.BackgroundPosition

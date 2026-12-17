@@ -179,3 +179,12 @@ val CbDarkColorScheme = darkColorScheme(
     surfaceContainerHigh = SurfaceContainerHighDark,
     surfaceContainerHighest = SurfaceContainerHighestDark,
 )
+
+/**
+ * The concrete [com.materialkobweb.theme.ColorScheme] for this [ColorMode].
+ *
+ * MaterialKobweb made its own `toColorScheme` internal (it prefers `MaterialColorVars`, CSS variables that avoid a
+ * flash of the wrong color on exported pages). Until this app moves to those variables, it resolves its own schemes,
+ * the same ones it passes to `MaterialTheme.setSchemes` in `AppEntry`.
+ */
+val ColorMode.toColorScheme get() = if (isDark) CbDarkColorScheme else CbLightColorScheme

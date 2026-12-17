@@ -11,7 +11,7 @@ workflow.
 
 ## Requirements
 
-- JDK 21 (newer JDKs don't run this Gradle version yet)
+- JDK 21 installed (Gradle runs its daemon on it; your default JDK may be newer)
 - The [Kobweb CLI](https://github.com/varabyte/kobweb-cli) (`brew install varabyte/tap/kobweb`)
 - IntelliJ IDEA or Android Studio, optional
 - A running backend for real data (see the backend's README), or point `BASE_URL` at the develop environment

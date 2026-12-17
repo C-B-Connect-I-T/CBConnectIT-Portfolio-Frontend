@@ -25,7 +25,7 @@ import com.materialkobweb.components.widgets.FilledButton
 import com.materialkobweb.components.widgets.OutlinedButton
 import com.materialkobweb.components.widgets.SpinnerSize
 import com.materialkobweb.styles.MaterialColorVars
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row

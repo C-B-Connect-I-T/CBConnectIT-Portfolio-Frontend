@@ -18,7 +18,7 @@ import cbconnectit.portfolio.web.utils.SiteGlobals
 import com.materialkobweb.MaterialTheme
 import com.materialkobweb.components.toast.ToastColors
 import com.materialkobweb.components.toast.ToastContainer
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.materialkobweb.utils.Logger
 import com.varabyte.kobweb.compose.css.ScrollBehavior
 import com.varabyte.kobweb.compose.foundation.layout.Box

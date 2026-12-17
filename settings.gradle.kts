@@ -1,14 +1,21 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
+        maven(url = "https://jitpack.io")
         mavenCentral()
-        mavenLocal()
+        google()
+        maven("https://us-central1-maven.pkg.dev/varabyte-repos/public")
     }
 }
 
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.5.0"
+dependencyResolutionManagement {
+    @Suppress("UnstableApiUsage")
+    repositories {
+        maven(url = "https://jitpack.io")
+        mavenCentral()
+        google()
+        maven("https://us-central1-maven.pkg.dev/varabyte-repos/public")
+    }
 }
 
 rootProject.name = "C.B._Connect_I.T._Portfolio_FrontEnd"

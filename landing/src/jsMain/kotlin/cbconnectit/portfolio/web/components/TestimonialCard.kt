@@ -7,7 +7,7 @@ import cbconnectit.portfolio.web.utils.Identifiers.TestimonialSectionClasses.con
 import cbconnectit.portfolio.web.utils.Identifiers.TestimonialSectionClasses.item
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsMaterialSymbols
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column

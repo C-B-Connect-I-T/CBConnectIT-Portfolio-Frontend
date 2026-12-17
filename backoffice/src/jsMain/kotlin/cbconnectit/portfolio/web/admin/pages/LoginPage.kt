@@ -11,7 +11,7 @@ import cbconnectit.portfolio.web.utils.logoImage
 import cbconnectit.portfolio.web.utils.rememberViewModel
 import com.materialkobweb.components.widgets.DsEditableField
 import com.materialkobweb.components.widgets.FilledButton
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
