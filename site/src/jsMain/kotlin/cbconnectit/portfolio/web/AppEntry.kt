@@ -3,6 +3,7 @@ package cbconnectit.portfolio.web
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import cbconnectit.portfolio.web.data.NetworkingConfig
+import cbconnectit.portfolio.web.data.TokenManager
 import cbconnectit.portfolio.web.data.repos.AuthRepo
 import cbconnectit.portfolio.web.styles.CbDarkColorScheme
 import cbconnectit.portfolio.web.styles.CbLightColorScheme
@@ -28,6 +29,8 @@ import com.varabyte.kobweb.compose.ui.modifiers.lineHeight
 import com.varabyte.kobweb.compose.ui.modifiers.minHeight
 import com.varabyte.kobweb.compose.ui.modifiers.scrollBehavior
 import com.varabyte.kobweb.core.App
+import com.varabyte.kobweb.navigation.OpenLinkStrategy
+import com.varabyte.kobweb.navigation.open
 import com.varabyte.kobweb.silk.SilkApp
 import com.varabyte.kobweb.silk.components.layout.Surface
 import com.varabyte.kobweb.silk.components.layout.SurfaceVars
@@ -40,6 +43,7 @@ import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import com.varabyte.kobweb.silk.theme.colors.loadFromLocalStorage
 import com.varabyte.kobweb.silk.theme.colors.systemPreference
 import kotlinx.browser.document
+import kotlinx.browser.window
 import org.jetbrains.compose.web.css.vh
 
 @InitSilk
@@ -89,10 +93,14 @@ fun updateTheme(ctx: InitSilkContext) {
 @Composable
 fun AppEntry(content: @Composable () -> Unit) {
     NetworkingConfig.init(
-        SiteGlobals.baseUrl,
-        {
-            AuthRepo.refreshToken()
-        })
+        baseUrl = SiteGlobals.baseUrl,
+        refreshToken = { AuthRepo.refreshToken() },
+        onAuthFailure = {
+            // The session can't be refreshed anymore: forget it and send the user home
+            TokenManager.clear()
+            window.open("/", OpenLinkStrategy.IN_PLACE)
+        }
+    )
 
     LaunchedEffect(Unit) {
         AuthRepo.checkAuthStatus()

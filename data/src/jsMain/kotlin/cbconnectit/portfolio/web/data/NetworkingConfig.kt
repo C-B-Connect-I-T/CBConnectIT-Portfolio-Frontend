@@ -1,13 +1,12 @@
 package cbconnectit.portfolio.web.data
 
+import cbconnectit.portfolio.web.data.NetworkingConfig.onAuthFailureCallback
 import cbconnectit.portfolio.web.data.NetworkingConfig.refreshTokenCallback
 import cbconnectit.portfolio.web.data.extensions.parseData
 import cbconnectit.portfolio.web.data.models.NetworkResponse
 import cbconnectit.portfolio.web.data.models.dto.responses.ErrorResponse
 import com.varabyte.kobweb.browser.http.HttpMethod
 import com.varabyte.kobweb.browser.http.ResponseException
-import com.varabyte.kobweb.navigation.OpenLinkStrategy
-import com.varabyte.kobweb.navigation.open
 import kotlinx.browser.window
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -30,16 +29,21 @@ object NetworkingConfig {
     internal var refreshTokenCallback: (suspend () -> Unit)? = null
         private set
 
+    internal var onAuthFailureCallback: (() -> Unit)? = null
+        private set
+
     var json: Json = Json
         private set
 
     fun init(
         baseUrl: String?,
         refreshToken: suspend () -> Unit,
+        onAuthFailure: (() -> Unit)? = null,
         json: Json? = null
     ) {
         NetworkingConfig.baseUrl = baseUrl ?: ""
         refreshTokenCallback = refreshToken
+        onAuthFailureCallback = onAuthFailure
         this.json = json ?: Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
     }
 
@@ -90,7 +94,6 @@ suspend inline fun <reified T, reified S> putRequest(resource: String, body: T):
 }
 
 suspend inline fun <reified S> getRequest(
-
     resource: String,
     queryOptions: QueryOptions = QueryOptions()
 ): NetworkResponse<S, ErrorResponse> {
@@ -126,6 +129,9 @@ suspend inline fun <reified S> deleteRequest(resource: String): NetworkResponse<
 private val refreshMutex = Mutex()
 private const val REFRESH_RETRIES = 3
 
+/** How many times a request is retried after a successful token refresh before its 401 is returned as is. */
+private const val MAX_RETRIES_AFTER_REFRESH = 1
+
 /**
  * Set of auth endpoints that should not trigger automatic token refresh to prevent deadlocks.
  * These endpoints are part of the authentication flow and may legitimately return 401.
@@ -151,6 +157,7 @@ suspend fun <Res> fetchWithBody(
     method: HttpMethod,
     resource: String,
     body: dynamic? = null,
+    retryCount: Int = 0,
     parseBody: (jsonString: String) -> Res
 ): NetworkResponse<Res, ErrorResponse> {
     val headers = NetworkingConfig.getHeadersMap(body !is ByteArray)
@@ -175,9 +182,7 @@ suspend fun <Res> fetchWithBody(
         }
         NetworkResponse.Success(data, res)
     } catch (e: ResponseException) {
-        // Don't attempt refresh for auth endpoints to prevent deadlocks
-        if (e.response.status.toInt() != UNAUTHORIZED_STATUS_CODE || isAuthEndpoint(resource)) {
-            // If the error is not 401 Unauthorized, we can return a server error response
+        fun serverError(): NetworkResponse<Res, ErrorResponse> {
             val data = try {
                 e.bodyBytes?.decodeToString().parseData<ErrorResponse>()
             } catch (_: Exception) {
@@ -186,21 +191,29 @@ suspend fun <Res> fetchWithBody(
             return NetworkResponse.ServerError(data, e.response)
         }
 
-        // Attempt to refresh the token (via cookie rotation on the backend)
-        val isRefreshedSuccessfully = refreshToken()
-        if (!isRefreshedSuccessfully) {
-            // Clear auth state and redirect to home
-            TokenManager.clear()
-            window.open("/", OpenLinkStrategy.IN_PLACE)
-        }
+        when {
+            // Only a 401 can be fixed by a refresh. Never refresh for auth endpoints (that would deadlock), and stop
+            // once the request was already retried: a 401 right after a fresh token won't be fixed by another one.
+            e.response.status.toInt() != UNAUTHORIZED_STATUS_CODE ||
+                isAuthEndpoint(resource) ||
+                retryCount >= MAX_RETRIES_AFTER_REFRESH -> serverError()
 
-        // Retry the original request (cookies will be automatically sent)
-        fetchWithBody(
-            method,
-            resource = resource,
-            body = body,
-            parseBody = parseBody
-        )
+            // Attempt to refresh the token (via cookie rotation on the backend). If that fails, the app decides what
+            // a lost session means (clear auth state, redirect, ...)
+            !refreshToken() -> {
+                onAuthFailureCallback?.invoke()
+                serverError()
+            }
+
+            // Retry the original request once (cookies will be automatically sent)
+            else -> fetchWithBody(
+                method,
+                resource = resource,
+                body = body,
+                retryCount = retryCount + 1,
+                parseBody = parseBody
+            )
+        }
     } catch (e: Exception) {
         NetworkResponse.UnknownError(e, null)
     }
@@ -257,12 +270,14 @@ private suspend fun <T> Promise<T>.await(): T = suspendCancellableCoroutine { co
 }
 
 private suspend fun refreshToken(): Boolean = refreshMutex.withLock {
-    repeat(REFRESH_RETRIES) { attempt ->
+    val refreshCallback = refreshTokenCallback ?: return false
+
+    repeat(REFRESH_RETRIES) {
         try {
-            refreshTokenCallback?.invoke()
+            refreshCallback.invoke()
             return true
         } catch (_: Exception) {
-            if (attempt == 2) return false
+            // Retry until REFRESH_RETRIES attempts are exhausted.
         }
     }
     false
