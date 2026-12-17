@@ -1,63 +1,53 @@
-This is a [Kobweb](https://github.com/varabyte/kobweb) project bootstrapped with the `app/empty` template.
+# C.B. Connect I.T. Portfolio Frontend
 
-This template is useful if you already know what you're doing and just want a clean slate. By default, it
-just creates a blank home page (which prints to the console so you can confirm it's working)
+The website of C.B. Connect I.T., live at [cb-connect-it.com](https://cb-connect-it.com): a public portfolio
+(services, projects, experience, testimonials, contact) and an `/admin` back office to manage that content.
+It is built with [Kobweb](https://kobweb.varabyte.com/) (Kotlin/JS, Compose HTML) and our own
+[MaterialKobweb](https://github.com/C-B-Connect-I-T/MaterialKobweb) components, and reads everything from the
+[Portfolio Backend](https://github.com/C-B-Connect-I-T/CBConnectIT-Portfolio-Backend) (Ktor).
 
-If you are still learning, consider instantiating the `app` template (or one of the examples) to see actual,
-working projects.
+Contributors and AI assistants: read [`AGENTS.md`](AGENTS.md) for the architecture, conventions and git
+workflow.
 
-## Getting Started
+## Requirements
 
-First, run the development server by typing the following command in a terminal under the `site` folder:
+- JDK 21 (newer JDKs don't run this Gradle version yet)
+- The [Kobweb CLI](https://github.com/varabyte/kobweb-cli) (`brew install varabyte/tap/kobweb`)
+- IntelliJ IDEA or Android Studio, optional
+- A running backend for real data (see the backend's README), or point `BASE_URL` at the develop environment
 
-```bash
-$ cd site
-$ kobweb run
+## Run it
+
+```sh
+cd site
+BASE_URL=http://localhost:8080 kobweb run
 ```
 
-Open [http://localhost:8080](http://localhost:8080) with your browser to see the result.
+Open [http://localhost:8081](http://localhost:8081). The site reloads when you change code; press `Q` to stop.
+The back office is at `/admin`.
 
-You can use any editor you want for the project, but we recommend using **IntelliJ IDEA Community Edition** downloaded
-using the [Toolbox App](https://www.jetbrains.com/toolbox-app/).
+## Check it
 
-Press `Q` in the terminal to gracefully stop the server.
-
-### Live Reload
-
-Feel free to edit / add / delete new components, pages, and API endpoints! When you make any changes, the site will
-indicate the status of the build and automatically reload when ready.
-
-## Exporting the Project
-
-When you are ready to ship, you should shutdown the development server and then export the project using:
-
-```bash
-kobweb export
+```sh
+./gradlew detektJsMain   # lint
+./gradlew assemble       # build
 ```
 
-When finished, you can run a Kobweb server in production mode:
+CI runs both on every pull request.
 
-```bash
-kobweb run --env prod
-```
+## Modules
 
-If you want to run this command in the Cloud provider of your choice, consider disabling interactive mode since nobody
-is sitting around watching the console in that case anyway. To do that, use:
+| Module | Contents |
+|---|---|
+| `site` | App entry point, theme, global setup, static files |
+| `landing` | Public pages |
+| `backoffice` | `/admin` pages |
+| `core` | Navigation, MVI and ViewModel plumbing, shared components and styles |
+| `data` | Networking, repositories, DTOs and domain models |
 
-```bash
-kobweb run --env prod --notty
-```
+## Deployment
 
-Kobweb also supports exporting to a static layout which is compatible with static hosting providers, such as GitHub
-Pages, Netlify, Firebase, any presumably all the others. You can read more about that approach here:
-https://bitspittle.dev/blog/2022/staticdeploy
-
-To export as a static site, use this command:
-```bash
-kobweb export --layout static
-```
-
-After that open the Firebase CLI tool and run this command to actually host it on firebase:
-```bash
-firebase serve --only hosting
-```
+GitHub Actions exports the site per environment into `.kobweb-export/<env>/` and Jenkins deploys that
+pre-built export in a small Docker image. Develop deploys on every merge to `main`; staging and production are
+started by hand and released with a tag. See [`AGENTS.md`](AGENTS.md#deployment) and the ADRs in
+[`docs/adr/`](docs/adr/).
