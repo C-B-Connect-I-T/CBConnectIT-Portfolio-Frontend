@@ -42,8 +42,8 @@ If an issue and the code disagree in a way that matters, ask before building.
 - **kotlinx.serialization** for JSON, **kotlinx-datetime**, `marked` (npm) for Markdown rendering.
 - **Detekt** 1.23.8, configured in `config/detekt/detekt.yml`, with a baseline per module.
 - **JDK 21 for the Gradle daemon.** `gradle/gradle-daemon-jvm.properties` asks for Java 21, so Gradle runs on a
-  JDK 21 whatever your `JAVA_HOME` is (Detekt 1.23.x crashes on Java 25). Gradle finds an installed JDK 21 itself;
-  if it reports none, install one (CI uses Temurin 21). No `org.gradle.java.home` pin is needed.
+  JDK 21 whatever your `JAVA_HOME` is (Detekt 1.23.x crashes on Java 25). Gradle uses an installed JDK 21 or downloads
+  one (CI uses Temurin 21). No `org.gradle.java.home` pin is needed.
 - **Colors:** use `ColorMode.toColorScheme` from `cbconnectit.portfolio.web.styles` (MaterialKobweb made its own
   internal). MaterialKobweb prefers its `MaterialColorVars` CSS variables, which avoid a flash of the wrong color
   on exported pages; moving to them is a separate change.
