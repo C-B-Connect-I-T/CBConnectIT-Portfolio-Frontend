@@ -13,11 +13,11 @@ A timeline entry that combines period, company, job position, narrative text, an
 _Avoid_: Work note, role text, timeline row
 
 **Testimonial**:
-A personal recommendation entry that includes full name, company/job position context, profile image URL, and review text.
+A personal recommendation entry that includes full name, job position, an optional company, an optional avatar image (a Media File with Alt Text), and review text.
 _Avoid_: Quote, review card, endorsement block
 
 **Service**:
-A portfolio offering that combines core copy, a required image, an optional banner image, and optional hierarchy/tag metadata.
+A portfolio offering that combines core copy, a required image, an optional banner image that an admin can explicitly remove, and optional hierarchy/tag metadata.
 _Avoid_: Capability, package, offering card
 
 **Project**:
@@ -47,3 +47,11 @@ _Avoid_: Root node, primary category, standalone bucket
 **Service Hierarchy Depth**:
 The current portfolio service hierarchy is constrained to one level: Top-level Service → Sub-service.
 _Avoid_: Arbitrary nesting, deep tree, multilevel taxonomy
+
+**Media File**:
+An uploaded image owned by an entity (a Service or Project image or banner, a Testimonial avatar), served by the backend with a URL and its Alt Text. Admin forms upload Media Files as multipart parts next to the JSON payload.
+_Avoid_: image URL, picture, attachment
+
+**Alt Text**:
+The human-readable description of a Media File for accessibility; admin forms ask for it next to every upload.
+_Avoid_: caption, image title

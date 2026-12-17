@@ -12,31 +12,24 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 
 ## File structure
 
-Single-context repo (most repos):
+Single-context repo. `CONTEXT.md` (portfolio entities and media) and `docs/adr/` exist at the repo root.
 
 ```
 /
 ├── CONTEXT.md
-├── docs/adr/
-│   ├── 0001-event-sourced-orders.md
-│   └── 0002-postgres-for-write-model.md
-└── src/
+├── AGENTS.md                ← architecture and conventions for agents
+├── docs/
+│   ├── adr/
+│   │   ├── 0001-two-stage-deployment-strategy.md
+│   │   └── 0002-pre-built-exports-committed-to-git.md
+│   ├── architecture/
+│   │   └── module-dependencies.md
+│   └── agents/
+└── site/
 ```
 
-Multi-context repo (presence of `CONTEXT-MAP.md` at the root):
-
-```
-/
-├── CONTEXT-MAP.md
-├── docs/adr/                          ← system-wide decisions
-└── src/
-    ├── ordering/
-    │   ├── CONTEXT.md
-    │   └── docs/adr/                  ← context-specific decisions
-    └── billing/
-        ├── CONTEXT.md
-        └── docs/adr/
-```
+The backend repo (`C-B-Connect-I-T/CBConnectIT-Portfolio-Backend`) has its own `CONTEXT.md` with the API-side
+terms (Service Tree, Admin Service View, Banner Removal). Keep shared terms consistent across both.
 
 ## Use the glossary's vocabulary
 
