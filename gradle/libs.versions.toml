@@ -1,15 +1,17 @@
 [versions]
-jetbrains-compose = "1.8.0"
-kobweb = "0.23.2"
-kotlin = "2.2.10"
+jetbrains-compose-html = "1.11.1"
+jetbrains-compose-runtime = "1.12.0"
+kobweb = "0.25.1"
+kotlin = "2.4.10"
 kotlinx-serialization-json = "1.4.1"
+kotlinx-coroutines = "1.10.1"
 #kotlin-bootstrap = "0.0.8"
 detekt = "1.23.8"
-material-kobweb = "48fd47466b"
+material-kobweb = "dea0192f62"
 
 [libraries]
-compose-html-core = { module = "org.jetbrains.compose.html:html-core", version.ref = "jetbrains-compose" }
-compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "jetbrains-compose" }
+compose-html-core = { module = "org.jetbrains.compose.html:html-core", version.ref = "jetbrains-compose-html" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "jetbrains-compose-runtime" }
 kobweb-api = { module = "com.varabyte.kobweb:kobweb-api", version.ref = "kobweb" }
 kobweb-core = { module = "com.varabyte.kobweb:kobweb-core", version.ref = "kobweb" }
 kobweb-silk = { module = "com.varabyte.kobweb:kobweb-silk", version.ref = "kobweb" }
@@ -17,6 +19,8 @@ kobweb-silk-icons-fa = { module = "com.varabyte.kobwebx:silk-icons-fa", version.
 kobweb-silk-icons-mdi = { module = "com.varabyte.kobweb:kobweb-silk-icons-mdi", version.ref = "kobweb" }
 kobwebx-markdown = { module = "com.varabyte.kobwebx:kobwebx-markdown", version.ref = "kobweb" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 #kotlin-bootstrap = { module = "com.github.stevdza-san:KotlinBootstrap", version.ref = "kotlin-bootstrap" }
 material-kobweb = { module = "com.github.C-B-Connect-I-T.MaterialKobweb:materialKobweb", version.ref = "material-kobweb" }
 

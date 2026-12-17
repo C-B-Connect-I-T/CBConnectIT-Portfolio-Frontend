@@ -3,7 +3,7 @@ package cbconnectit.portfolio.web.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import com.materialkobweb.components.Spacer
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Alignment

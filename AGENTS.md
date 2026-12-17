@@ -35,14 +35,18 @@ If an issue and the code disagree in a way that matters, ask before building.
 ## Tech stack
 
 - **Kotlin/JS** with **[Kobweb](https://kobweb.varabyte.com/)** (Compose HTML + Silk). Versions live in
-  `gradle/libs.versions.toml` (today Kotlin 2.2.10, Kobweb 0.23.2, Compose 1.8.0); Gradle 8.12.
+  `gradle/libs.versions.toml` (today Kotlin 2.4.10, Kobweb 0.25.1,
+  Compose HTML 1.11.1); Gradle 9.7.1. Kept in step with KlantenStop.
 - **[MaterialKobweb](https://github.com/C-B-Connect-I-T/MaterialKobweb)**: our own Material 3 component library,
   pulled from JitPack by commit hash. Besides widgets it provides `Logger`, `ToastManager` and `MaterialTheme`.
 - **kotlinx.serialization** for JSON, **kotlinx-datetime**, `marked` (npm) for Markdown rendering.
 - **Detekt** 1.23.8, configured in `config/detekt/detekt.yml`, with a baseline per module.
-- **JDK 21.** CI uses Temurin 21. Gradle 8.12 does not run on newer JDKs (until #78), so if your default JDK is
-  newer, point Gradle at a JDK 21 on your machine only (for example `org.gradle.java.home` in your
-  `~/.gradle/gradle.properties`, or a local change you never commit).
+- **JDK 21 for the Gradle daemon.** `gradle/gradle-daemon-jvm.properties` asks for Java 21, so Gradle runs on a
+  JDK 21 whatever your `JAVA_HOME` is (Detekt 1.23.x crashes on Java 25). Gradle uses an installed JDK 21 or downloads
+  one (CI uses Temurin 21). No `org.gradle.java.home` pin is needed.
+- **Colors:** use `ColorMode.toColorScheme` from `cbconnectit.portfolio.web.styles` (MaterialKobweb made its own
+  internal). MaterialKobweb prefers its `MaterialColorVars` CSS variables, which avoid a flash of the wrong color
+  on exported pages; moving to them is a separate change.
 
 ## Project layout
 

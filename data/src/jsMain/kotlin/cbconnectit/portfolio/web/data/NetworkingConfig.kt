@@ -6,7 +6,7 @@ import cbconnectit.portfolio.web.data.extensions.parseData
 import cbconnectit.portfolio.web.data.models.NetworkResponse
 import cbconnectit.portfolio.web.data.models.dto.responses.ErrorResponse
 import com.varabyte.kobweb.browser.http.HttpMethod
-import com.varabyte.kobweb.browser.http.ResponseException
+import com.varabyte.kobweb.browser.http.ResponseBytesException
 import kotlinx.browser.window
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -181,7 +181,7 @@ suspend fun <Res> fetchWithBody(
             parseBody(responseText)
         }
         NetworkResponse.Success(data, res)
-    } catch (e: ResponseException) {
+    } catch (e: ResponseBytesException) {
         fun serverError(): NetworkResponse<Res, ErrorResponse> {
             val data = try {
                 e.bodyBytes?.decodeToString().parseData<ErrorResponse>()
@@ -252,7 +252,7 @@ private suspend fun fetchWithCredentials(
         if (!response.ok) {
             val bodyText = response.text().await()
             val bodyBytes = bodyText.encodeToByteArray()
-            throw ResponseException(response, bodyBytes)
+            throw ResponseBytesException(response, bodyBytes)
         }
     }
 }

@@ -16,7 +16,7 @@ import com.materialkobweb.components.widgets.BorderRadius
 import com.materialkobweb.components.widgets.DsMaterialSymbols
 import com.materialkobweb.components.widgets.FilledIconButton
 import com.materialkobweb.styles.MaterialColorVars
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.browser.dom.ElementTarget
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.functions.LinearGradient

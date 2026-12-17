@@ -6,7 +6,7 @@ import com.materialkobweb.components.widgets.FilledButton
 import com.materialkobweb.components.widgets.FilledButtonStyle
 import com.materialkobweb.components.widgets.OutlinedButton
 import com.materialkobweb.components.widgets.OutlinedButtonStyle
-import com.materialkobweb.toColorScheme
+import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.foundation.layout.RowScope
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Colors
