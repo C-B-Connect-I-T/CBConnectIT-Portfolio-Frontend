@@ -22,8 +22,8 @@ All content comes from the Ktor backend in the sibling repo `C-B-Connect-I-T/CBC
 
 - **Issues and milestones on GitHub** hold the work: see the
   [milestones](https://github.com/C-B-Connect-I-T/CBConnectIT-Portfolio-Frontend/milestones) for what is open and
-  in what order, then the issue itself. Several issues describe where the code is going (tests #81, slug
-  URLs #83, a shared networking library #87); where this file and the code
+  in what order, then the issue itself. Several issues describe where the code is going (slug URLs #83, a
+  shared networking library #87); where this file and the code
   disagree, the code is what exists today and the issue is the plan.
 - [`CONTEXT.md`](CONTEXT.md): the domain glossary. Use its terms; avoid the synonyms it lists.
 - [`docs/adr/`](docs/adr/): architectural decisions. Flag it explicitly if a change contradicts one.
@@ -117,15 +117,19 @@ depend on each other: `site` wires them together (ADR-0003). See `docs/architect
 cd site && kobweb run        # dev server with live reload on http://localhost:8081 (Q to stop)
 ./gradlew detektJsMain       # lint, what CI runs (plain `./gradlew detekt` finds no sources here)
 ./gradlew assemble           # build, what CI runs
+./gradlew jsTest             # unit tests in headless Chrome (Karma), what CI runs; one module: :core:jsTest
 ./fix-ksp-cache.sh           # when the build fails with KSP/cache errors
 ```
 
-- Run `./gradlew detektJsMain` and `./gradlew assemble` before handing work over; CI
-  (`.github/workflows/pull-request.yml`) runs exactly those two and skips both when a PR only touches
+- Run `./gradlew detektJsMain`, `./gradlew assemble` and `./gradlew jsTest` before handing work over; CI
+  (`.github/workflows/pull-request.yml`) runs exactly those three and skips them when a PR only touches
   `.kobweb-export/`.
 - Detekt is strict (`maxIssues: 0`), for example `ReturnCount` (max 2) and `TooManyFunctions` per file. Fix
   findings; don't add them to a baseline or suppress them to get green.
-- There are no tests yet; #81 adds them and enables the test job in CI.
+- Tests live in `<module>/src/jsTest` and use `kotlin.test` and `kotlinx-coroutines-test` (`core` has
+  `NavigationTest` and `AuthModuleTest`). Add a test with every route or auth change.
+- **Karma breaks on a `#` in the checkout path**: in a worktree such as `Portfolio-Frontend-#81`, `jsTest`
+  fails with 404s and "did not discover any tests". Run the tests from a copy or worktree whose path has no `#`.
 - Set `BASE_URL` (the backend, for example `http://localhost:8080`) before `kobweb run` to talk to a local
   backend; it is read at build time into the Kobweb globals. `ENVIRONMENT` defaults to `development`.
 - For UI changes, check the result in light and dark mode and at a narrow and a wide breakpoint.
