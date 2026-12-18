@@ -21,6 +21,7 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.kotlinx.serialization.json)
             implementation(project(":core"))
+            implementation(project(":data"))
         }
         jsMain.dependencies {
             implementation(libs.compose.html.core)

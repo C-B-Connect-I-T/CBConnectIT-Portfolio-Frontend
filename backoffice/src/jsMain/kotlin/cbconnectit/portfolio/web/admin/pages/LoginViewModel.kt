@@ -1,7 +1,7 @@
 package cbconnectit.portfolio.web.admin.pages
 
 import com.materialkobweb.components.toast.ToastManager
-import cbconnectit.portfolio.web.data.repos.AuthRepo
+import cbconnectit.portfolio.web.auth.AuthModule
 import cbconnectit.portfolio.web.utils.MVI
 import com.materialkobweb.utils.ViewModel
 import kotlinx.coroutines.delay
@@ -16,9 +16,7 @@ import kotlinx.coroutines.launch
 
 private const val AUTO_HIDE_TIME = 3000L
 
-class LoginViewModel(
-    private val authRepo: AuthRepo = AuthRepo
-) : ViewModel(), MVI<LoginContract.State, LoginContract.Intent, LoginContract.Effect> {
+class LoginViewModel : ViewModel(), MVI<LoginContract.State, LoginContract.Intent, LoginContract.Effect> {
 
     private val _state = MutableStateFlow(LoginContract.State())
     override val state = _state.asStateFlow()
@@ -64,7 +62,7 @@ class LoginViewModel(
         }
         
         try {
-            authRepo.login(email, password)
+            AuthModule.login(email, password)
             ToastManager.success("Je bent succesvol ingelogd!", title = "Welkom")
             emitEffect(LoginContract.Effect.NavigateToNextScreen)
         } catch (e: Exception) {

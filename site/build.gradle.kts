@@ -30,6 +30,7 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.1")
             implementation(project(":core"))
+            implementation(project(":data"))
             implementation(project(":landing"))
             implementation(project(":backoffice"))
         }

@@ -7,8 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import cbconnectit.portfolio.web.admin.components.AdminNavigationItems
-import cbconnectit.portfolio.web.data.TokenManager
-import cbconnectit.portfolio.web.data.models.enums.UserRole
+import cbconnectit.portfolio.web.auth.AuthModule
+import cbconnectit.portfolio.web.auth.AuthRole
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.SiteGlobals
@@ -39,15 +39,15 @@ fun AdminPageLayout(
     fabOnClick: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
-    val authStatus by TokenManager.authStatus.collectAsState()
+    val authStatus by AuthModule.authStatus.collectAsState()
     val isAuthenticated = authStatus?.authenticated
-    val userRole = authStatus?.roleType
+    val userRole = authStatus?.role
 
     // Guard: skip auth checks during export, return early if checks fail
     if (!SiteGlobals.isExporting) {
         when {
             isAuthenticated == null -> return // Still loading
-            !isAuthenticated || (userRole != UserRole.Admin && userRole != UserRole.Moderator) -> {
+            !isAuthenticated || (userRole != AuthRole.Admin && userRole != AuthRole.Moderator) -> {
                 rememberPageContext().router.navigateTo(Navigation.Screen.Home.route)
                 return
             }

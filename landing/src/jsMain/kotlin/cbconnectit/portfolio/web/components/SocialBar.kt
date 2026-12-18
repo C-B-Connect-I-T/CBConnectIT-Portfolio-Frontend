@@ -2,7 +2,6 @@ package cbconnectit.portfolio.web.components
 
 import androidx.compose.runtime.Composable
 import cbconnectit.portfolio.web.data.models.domain.Link
-import cbconnectit.portfolio.web.data.models.enums.LinkIcon
 import cbconnectit.portfolio.web.utils.Identifiers.SocialBar.socialIcon
 import com.materialkobweb.components.widgets.DsBorderRadius
 import com.materialkobweb.components.widgets.ElevatedIconButton

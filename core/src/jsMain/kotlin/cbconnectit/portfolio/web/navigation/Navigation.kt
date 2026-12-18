@@ -3,9 +3,8 @@ package cbconnectit.portfolio.web.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import cbconnectit.portfolio.web.data.TokenManager
+import cbconnectit.portfolio.web.auth.AuthModule
 import cbconnectit.portfolio.web.data.models.domain.Tag
-import cbconnectit.portfolio.web.data.repos.AuthRepo
 import cbconnectit.portfolio.web.utils.Identifiers
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.encodeReturnUrl
@@ -106,14 +105,14 @@ fun logout(doNavigation: Boolean = true) = logoutScope.launch {
     }
 
     // Call backend to clear HTTP-only cookies (auth state changes after navigation)
-    AuthRepo.logout()
+    AuthModule.logout()
 }
 
 // Guard to protect routes that should only really be accessible to un-authenticated users
 // e.g. a logged in user can't really benefit of the login and register pages, so they should be redirected to the home page if they try to access those routes while being logged in
 @Composable
 fun unauthenticatedGuard(content: @Composable () -> Unit) {
-    val authStatus = TokenManager.authStatus.collectAsState()
+    val authStatus = AuthModule.authStatus.collectAsState()
     val isAuthenticated = authStatus.value?.authenticated
 
     when (isAuthenticated) {
@@ -143,7 +142,7 @@ fun unauthenticatedGuard(content: @Composable () -> Unit) {
 // If user is not logged in, redirect to login page with returnTo parameter
 @Composable
 fun authenticatedGuard(content: @Composable () -> Unit) {
-    val authStatus = TokenManager.authStatus.collectAsState()
+    val authStatus = AuthModule.authStatus.collectAsState()
     val isAuthenticated = authStatus.value?.authenticated
 
     val pageContext = rememberPageContext()

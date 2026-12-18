@@ -22,8 +22,8 @@ All content comes from the Ktor backend in the sibling repo `C-B-Connect-I-T/CBC
 
 - **Issues and milestones on GitHub** hold the work: see the
   [milestones](https://github.com/C-B-Connect-I-T/CBConnectIT-Portfolio-Frontend/milestones) for what is open and
-  in what order, then the issue itself. Several issues describe where the code is going (an `AuthModule`
-  and a `models` module #80, tests #81, slug URLs #83); where this file and the code
+  in what order, then the issue itself. Several issues describe where the code is going (tests #81, slug
+  URLs #83, a shared networking library #87); where this file and the code
   disagree, the code is what exists today and the issue is the plan.
 - [`CONTEXT.md`](CONTEXT.md): the domain glossary. Use its terms; avoid the synonyms it lists.
 - [`docs/adr/`](docs/adr/): architectural decisions. Flag it explicitly if a change contradicts one.
@@ -57,19 +57,20 @@ site/          Composition root: AppEntry.kt (theme, NetworkingConfig.init, auth
 landing/       Public pages: home (pages/sections/*), projects, services, service detail, 404,
                PageLayout and public components (header, cards, contact form).
 backoffice/    /admin pages: login, dashboard, and an Index + Manage page per entity, AdminPageLayout.
-core/          Shared UI and plumbing: Navigation.kt (routes + auth guards), MVI.kt (MVI,
-               catchWithCancellation), SiteGlobals, styles (ColorScheme), components
+core/          Shared UI and plumbing: auth/AuthModule.kt (auth state + AuthGateway), Navigation.kt (routes +
+               auth guards), MVI.kt (MVI, catchWithCancellation), SiteGlobals, styles (ColorScheme), components
                (DataTable, Dialog, FileChooserWithPreview, ...), SVG icons, Res constants (utils/Constants.kt).
-data/          Networking and data: NetworkingConfig (HTTP helpers, 401 refresh), TokenManager (auth state),
-               repos/ (one object per entity), RepoResult; commonMain holds DTOs and domain models.
+data/          Networking only: NetworkingConfig (HTTP helpers, 401 refresh), repos/ (one object per entity),
+               NetworkResponse, RepoResult. No auth state.
+models/        DTOs mirroring the backend and the domain models mapped from them. No HTTP, no UI.
 config/detekt/ Detekt rules. Each module has its own detekt-baseline.xml.
 .kobweb-export/{develop,staging,production}/  Pre-built exports, written by CI only (ADR-0002).
 docs/          ADRs, architecture notes, agent configuration (docs/agents/).
 ```
 
-Module dependencies today: `site` → `landing`, `backoffice`, `core`; `landing`/`backoffice` → `core`;
-`core` → `data` (as `api`) and MaterialKobweb (as `api`). `data` depends on no other module. DTOs and domain
-models live in `data/src/commonMain`. See `docs/architecture/module-dependencies.md`; #80 changes this graph.
+Module dependencies: `site` → `landing`, `backoffice`, `core`, `data`; `landing`/`backoffice` → `core` and
+`data`; `core` → `models` and MaterialKobweb (both `api`); `data` → `models` (`api`). `core` and `data` never
+depend on each other: `site` wires them together (ADR-0003). See `docs/architecture/module-dependencies.md`.
 
 ## Architecture rules
 
@@ -91,16 +92,17 @@ models live in `data/src/commonMain`. See `docs/architecture/module-dependencies
 5. **Cookie auth, no tokens in the browser.** The backend sets HTTP-only cookies. Every request sends
    `credentials: include`, `X-Client-Type: web` and `X-Auth-Method: cookie` (`NetworkingConfig.getHeadersMap`);
    the backend ignores the `Authorization` header for trusted web origins. Auth state is
-   `TokenManager.authStatus` (`data/`); #80 moves it to an `AuthModule` in `core`. Never store credentials
-   client-side.
+   `AuthModule.authStatus` (`core/auth/`); go through `AuthModule` (`login`, `logout`, `refreshAuthStatus`)
+   rather than calling `AuthRepo` directly, and keep `AuthModule`/`AuthGateway` free of Portfolio DTOs (ADR-0003).
+   Never store credentials client-side.
 6. **Auth guards** in `Navigation.kt`: wrap admin pages in `authenticatedGuard { }` (redirects to
    `/admin/login?returnTo=...`) and the login page in `unauthenticatedGuard { }`.
 7. **Data access through `data/repos/`.** Repos call `getRequest`/`postRequest`/`putRequest`/`deleteRequest`
    from `NetworkingConfig.kt` and return `RepoResult<T>` (`Success` or `Error` with a message and kind); the
    ViewModel shows errors with `ToastManager`. On a `401`, `NetworkingConfig` runs one mutex-guarded refresh and
-   retries once, except for `/api/oauth/*`; when refresh fails, `onAuthFailure` in `AppEntry` clears auth state
-   and goes home. The data layer never navigates.
-8. **DTOs mirror the backend by hand** (`data/src/commonMain/.../models/dto`), with domain models and
+   retries once, except for `/api/oauth/*`; when refresh fails, `onAuthFailure` in `AppEntry` calls
+   `AuthModule.setUnauthenticated()` and goes home. The data layer never navigates.
+8. **DTOs mirror the backend by hand** (`models/src/commonMain/.../models/dto`), with domain models and
    `toX()` mappers next to them (`.../models/domain`). A contract change needs a change in both repos.
 9. **`Logger` only.** Use `Logger` from MaterialKobweb (`com.materialkobweb.utils.Logger`) for all output; it is
    initialised with the environment in `AppEntry` and is silent in production. `console.log/warn/error` and
@@ -224,4 +226,4 @@ See `docs/agents/triage-labels.md`.
 ### Domain docs
 
 Single-context repo: `CONTEXT.md` at the root and `docs/adr/` (ADR-0001 two-stage deployment, ADR-0002
-pre-built exports). See `docs/agents/domain.md`.
+pre-built exports, ADR-0003 auth state in `core`). See `docs/agents/domain.md`.

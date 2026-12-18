@@ -1,20 +1,12 @@
-package cbconnectit.portfolio.web.data.models.enums
+package cbconnectit.portfolio.web.components
 
 import androidx.compose.runtime.Composable
+import cbconnectit.portfolio.web.data.models.enums.LinkType
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.silk.components.icons.fa.FaGithub
 import com.varabyte.kobweb.silk.components.icons.fa.FaGooglePlay
 import com.varabyte.kobweb.silk.components.icons.fa.FaLinkedin
 import com.varabyte.kobweb.silk.components.icons.fa.IconSize
-import kotlinx.serialization.Serializable
-
-@Serializable
-enum class LinkType {
-    Github,
-    LinkedIn,
-    PlayStore,
-    Unknown;
-}
 
 @Composable
 fun LinkType.LinkIcon(
