@@ -30,5 +30,9 @@ kotlin {
             implementation(libs.kobweb.silk)
             implementation(libs.kobweb.silk.icons.fa)
         }
+        jsTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
