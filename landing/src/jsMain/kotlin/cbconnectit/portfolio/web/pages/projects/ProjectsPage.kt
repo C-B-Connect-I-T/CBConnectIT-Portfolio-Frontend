@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import cbconnectit.portfolio.web.components.SocialBar
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Project
@@ -16,6 +15,7 @@ import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsMultiSelect
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -68,7 +68,7 @@ fun ProjectsPage() {
     val ctx = rememberPageContext()
     val queryTagIds = ctx.route.params.filterKeys { it.startsWith(Identifiers.PathParams.Tag) }.values.toList()
 
-    val viewModel = remember { ProjectsViewModel(queryTagIds) }
+    val viewModel = rememberViewModel(key = ctx.route.pathQueryAndFragment) { ProjectsViewModel(queryTagIds) }
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(Unit) {

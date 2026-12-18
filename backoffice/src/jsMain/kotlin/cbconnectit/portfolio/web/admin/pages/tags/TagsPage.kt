@@ -11,7 +11,7 @@ import cbconnectit.portfolio.web.components.table.TableColumnDef
 import cbconnectit.portfolio.web.data.models.domain.Tag
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
-import cbconnectit.portfolio.web.utils.rememberViewModel
+import com.materialkobweb.utils.rememberViewModel
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier

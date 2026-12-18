@@ -15,7 +15,7 @@ import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
 import cbconnectit.portfolio.web.styles.OnWarningColor
 import cbconnectit.portfolio.web.styles.WarningColor
-import cbconnectit.portfolio.web.utils.rememberViewModel
+import com.materialkobweb.utils.rememberViewModel
 import cbconnectit.portfolio.web.utils.withAlpha
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius

@@ -3,11 +3,11 @@ package cbconnectit.portfolio.web.admin.pages
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
@@ -37,7 +37,7 @@ import org.jetbrains.compose.web.dom.Text
 @Page("/admin")
 @Composable
 fun AdminPage() = authenticatedGuard {
-    val viewModel = remember { AdminHomeViewModel() }
+    val viewModel = rememberViewModel { AdminHomeViewModel() }
     val state by viewModel.state.collectAsState()
 
     AdminPageLayout(title = "Home") {

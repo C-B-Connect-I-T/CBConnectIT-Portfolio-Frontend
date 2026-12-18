@@ -3,7 +3,6 @@ package cbconnectit.portfolio.web.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import com.materialkobweb.components.toast.ToastManager
 import cbconnectit.portfolio.web.data.extensions.buildFormData
 import cbconnectit.portfolio.web.data.models.NetworkResponse
@@ -18,12 +17,15 @@ import cbconnectit.portfolio.web.utils.Identifiers.ContactForm.inputMessage
 import cbconnectit.portfolio.web.utils.Identifiers.ContactForm.inputName
 import cbconnectit.portfolio.web.utils.MVI
 import cbconnectit.portfolio.web.utils.Res
+import cbconnectit.portfolio.web.utils.catchWithCancellation
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius
 import com.materialkobweb.components.widgets.DsEditableArea
 import com.materialkobweb.components.widgets.DsEditableField
 import com.materialkobweb.components.widgets.FilledButton
 import com.materialkobweb.styles.MaterialColorVars
+import com.materialkobweb.utils.ViewModel
+import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.attrsModifier
@@ -36,9 +38,6 @@ import com.varabyte.kobweb.compose.ui.modifiers.height
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
 import com.varabyte.kobweb.silk.theme.breakpoint.rememberBreakpoint
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -53,7 +52,7 @@ import org.jetbrains.compose.web.dom.Text
 
 @Composable
 fun ContactForm() {
-    val viewModel = remember { ContactFormViewModel() }
+    val viewModel = rememberViewModel(cached = false) { ContactFormViewModel() }
     val state by viewModel.state.collectAsState()
 
     ContactFormContent(state, viewModel::sendIntent)
@@ -142,9 +141,7 @@ fun ContactFormContent(
     }
 }
 
-class ContactFormViewModel(
-    private val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-) : MVI<ContactFormContract.State, ContactFormContract.Intent, ContactFormContract.Effect> {
+class ContactFormViewModel : ViewModel(), MVI<ContactFormContract.State, ContactFormContract.Intent, ContactFormContract.Effect> {
     private val _state = MutableStateFlow(ContactFormContract.State())
     override val state get() = _state
 
@@ -174,18 +171,19 @@ class ContactFormViewModel(
                     )
                 )
 
-                try {
-                    val response: NetworkResponse<Unit, ErrorResponse> = postRequest("https://formspree.io/f/xanpqwdz", formData)
-                    if (response is NetworkResponse.Success && response.code == 302) {
-                        ToastManager.success("Form submitted successfully")
-                    } else {
-                        ToastManager.error("Form submitted error")
-                    }
+                catchWithCancellation(
+                    block = {
+                        val response: NetworkResponse<Unit, ErrorResponse> = postRequest("https://formspree.io/f/xanpqwdz", formData)
+                        if (response is NetworkResponse.Success && response.code == 302) {
+                            ToastManager.success("Form submitted successfully")
+                        } else {
+                            ToastManager.error("Form submitted error")
+                        }
 
-                    updateState { ContactFormContract.State() }
-                } catch (e: Exception) {
-                    ToastManager.error("Form submission failed: ${e.message}")
-                }
+                        updateState { ContactFormContract.State() }
+                    },
+                    onError = { ToastManager.error("Form submission failed: ${it.message}") }
+                )
             }
         }
     }

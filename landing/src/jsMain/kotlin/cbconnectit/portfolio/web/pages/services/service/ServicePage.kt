@@ -14,6 +14,7 @@ import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.FilledButton
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.Background
 import com.varabyte.kobweb.compose.css.BackgroundImage
 import com.varabyte.kobweb.compose.css.BackgroundPosition
@@ -74,7 +75,7 @@ fun ServicePage() {
         ctx.route.params["serviceId"]
     }
 
-    val viewModel = remember(serviceId) { ServiceViewModel(serviceId) }
+    val viewModel = rememberViewModel(key = ctx.route.pathQueryAndFragment) { ServiceViewModel(serviceId) }
     val state by viewModel.state.collectAsState()
 
     ServicePageContent(state = state)

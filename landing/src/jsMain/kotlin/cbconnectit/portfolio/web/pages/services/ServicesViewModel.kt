@@ -2,9 +2,8 @@ package cbconnectit.portfolio.web.pages.services
 
 import cbconnectit.portfolio.web.data.models.fold
 import cbconnectit.portfolio.web.data.repos.ServiceRepo
-import kotlinx.coroutines.CoroutineScope
+import com.materialkobweb.utils.ViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -15,9 +14,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ServicesViewModel(
-    private val serviceRepo: ServiceRepo = ServiceRepo,
-    private val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-) : ServicesContract {
+    private val serviceRepo: ServiceRepo = ServiceRepo
+) : ViewModel(), ServicesContract {
     private val _state = MutableStateFlow(ServicesContract.State())
     override val state: StateFlow<ServicesContract.State> = _state.asStateFlow()
 

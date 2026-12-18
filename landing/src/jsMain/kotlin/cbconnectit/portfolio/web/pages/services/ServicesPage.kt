@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import cbconnectit.portfolio.web.components.ServiceTypeCard
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Service
@@ -16,6 +15,7 @@ import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.FilledButton
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.Background
 import com.varabyte.kobweb.compose.css.BackgroundImage
 import com.varabyte.kobweb.compose.css.BackgroundPosition
@@ -81,7 +81,7 @@ import org.jetbrains.compose.web.dom.Text
 @Page("/services")
 @Composable
 fun ServicesPage() {
-    val viewModel = remember { ServicesViewModel() }
+    val viewModel = rememberViewModel { ServicesViewModel() }
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(Unit) {

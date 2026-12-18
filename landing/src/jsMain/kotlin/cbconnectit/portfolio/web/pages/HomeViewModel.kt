@@ -6,9 +6,8 @@ import cbconnectit.portfolio.web.data.repos.ProjectRepo
 import cbconnectit.portfolio.web.data.repos.ServiceRepo
 import cbconnectit.portfolio.web.data.repos.TestimonialRepo
 import cbconnectit.portfolio.web.utils.MVI
-import kotlinx.coroutines.CoroutineScope
+import com.materialkobweb.utils.ViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,9 +26,8 @@ class HomeViewModel(
     private val serviceRepo: ServiceRepo = ServiceRepo,
     private val projectRepo: ProjectRepo = ProjectRepo,
     private val testimonialRepo: TestimonialRepo = TestimonialRepo,
-    private val experienceRepo: ExperienceRepo = ExperienceRepo,
-    private val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-) : MVI<HomeContract.State, HomeContract.Intent, HomeContract.Effect> {
+    private val experienceRepo: ExperienceRepo = ExperienceRepo
+) : ViewModel(), MVI<HomeContract.State, HomeContract.Intent, HomeContract.Effect> {
     private val _state = MutableStateFlow(getInitialData())
     override val state: StateFlow<HomeContract.State> = _state.asStateFlow()
 

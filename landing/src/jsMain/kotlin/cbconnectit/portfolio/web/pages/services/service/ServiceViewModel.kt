@@ -4,9 +4,8 @@ import cbconnectit.portfolio.web.data.models.fold
 import cbconnectit.portfolio.web.data.repos.ServiceRepo
 import cbconnectit.portfolio.web.utils.MVI
 import com.materialkobweb.components.toast.ToastManager
-import kotlinx.coroutines.CoroutineScope
+import com.materialkobweb.utils.ViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -19,9 +18,8 @@ import kotlinx.coroutines.withContext
 
 class ServiceViewModel(
     private val serviceId: String? = null,
-    private val serviceRepo: ServiceRepo = ServiceRepo,
-    private val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-) : MVI<ServiceContract.State, ServiceContract.Intent, ServiceContract.Effect> {
+    private val serviceRepo: ServiceRepo = ServiceRepo
+) : ViewModel(), MVI<ServiceContract.State, ServiceContract.Intent, ServiceContract.Effect> {
 
     private val _state = MutableStateFlow(ServiceContract.State())
     override val state: StateFlow<ServiceContract.State> = _state.asStateFlow()

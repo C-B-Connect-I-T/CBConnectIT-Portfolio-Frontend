@@ -3,7 +3,7 @@ package cbconnectit.portfolio.web.admin.pages
 import com.materialkobweb.components.toast.ToastManager
 import cbconnectit.portfolio.web.data.repos.AuthRepo
 import cbconnectit.portfolio.web.utils.MVI
-import cbconnectit.portfolio.web.utils.ViewModel
+import com.materialkobweb.utils.ViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
