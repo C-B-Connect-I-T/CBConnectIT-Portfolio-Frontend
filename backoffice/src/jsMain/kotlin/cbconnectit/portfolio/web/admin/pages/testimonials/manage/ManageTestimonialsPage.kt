@@ -7,11 +7,13 @@ import androidx.compose.runtime.getValue
 import cbconnectit.portfolio.web.components.DestructiveFilledButton
 import cbconnectit.portfolio.web.components.DestructiveOutlinedButton
 import cbconnectit.portfolio.web.components.Dialog
+import cbconnectit.portfolio.web.components.H1Heading
+import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.ImageChooser
-import cbconnectit.portfolio.web.components.TitleLarge
 import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
+import cbconnectit.portfolio.web.styles.Typography
 import com.materialkobweb.utils.rememberViewModel
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius
@@ -23,12 +25,14 @@ import com.materialkobweb.components.widgets.FilledButton
 import com.materialkobweb.components.widgets.OutlinedButton
 import com.materialkobweb.components.widgets.SpinnerSize
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.fillMaxWidth
+import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.gap
 import com.varabyte.kobweb.compose.ui.modifiers.height
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
@@ -98,7 +102,9 @@ private fun ManageTestimonialsPageContent(
             .padding(leftRight = 24.px, topBottom = 58.px),
         verticalArrangement = Arrangement.spacedBy(20.px)
     ) {
-        TitleLarge(
+        H1Heading(
+            modifier = Modifier.fontWeight(FontWeight.Medium),
+            typography = Typography.HeadlineMedium,
             text = if (isEdit) "Edit testimonial" else "Create testimonial",
             color = colorScheme.onBackground
         )
@@ -231,7 +237,9 @@ private fun ManageTestimonialsPageContent(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.px)
             ) {
-                TitleLarge(
+                H2Heading(
+                    modifier = Modifier.fontWeight(FontWeight.Medium),
+                    typography = Typography.HeadlineMedium,
                     text = "Delete testimonial?",
                     color = colorScheme.onSurface
                 )

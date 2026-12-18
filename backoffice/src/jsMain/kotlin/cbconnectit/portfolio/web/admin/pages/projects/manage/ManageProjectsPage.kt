@@ -8,11 +8,13 @@ import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
 import cbconnectit.portfolio.web.components.DestructiveFilledButton
 import cbconnectit.portfolio.web.components.DestructiveOutlinedButton
 import cbconnectit.portfolio.web.components.Dialog
+import cbconnectit.portfolio.web.components.H1Heading
+import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.ImageChooser
-import cbconnectit.portfolio.web.components.TitleLarge
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
 import cbconnectit.portfolio.web.styles.OnWarningColor
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.styles.WarningColor
 import com.materialkobweb.utils.rememberViewModel
 import com.materialkobweb.components.Spacer
@@ -26,6 +28,7 @@ import com.materialkobweb.components.widgets.OutlinedButton
 import com.materialkobweb.components.widgets.SpinnerSize
 import com.materialkobweb.styles.MaterialColorVars
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row
@@ -37,6 +40,7 @@ import com.varabyte.kobweb.compose.ui.modifiers.borderRadius
 import com.varabyte.kobweb.compose.ui.modifiers.color
 import com.varabyte.kobweb.compose.ui.modifiers.fillMaxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.fontSize
+import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.gap
 import com.varabyte.kobweb.compose.ui.modifiers.height
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
@@ -108,7 +112,9 @@ private fun ManageProjectsPageContent(
         verticalArrangement = Arrangement.spacedBy(28.px),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        TitleLarge(
+        H1Heading(
+            modifier = Modifier.fontWeight(FontWeight.Medium),
+            typography = Typography.HeadlineMedium,
             text = if (isEdit) "Edit project" else "Create project",
             color = colorScheme.onBackground
         )
@@ -315,7 +321,9 @@ private fun ManageProjectsPageContent(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.px)
             ) {
-                TitleLarge(
+                H2Heading(
+                    modifier = Modifier.fontWeight(FontWeight.Medium),
+                    typography = Typography.HeadlineMedium,
                     text = "Delete project?",
                     color = colorScheme.onSurface
                 )

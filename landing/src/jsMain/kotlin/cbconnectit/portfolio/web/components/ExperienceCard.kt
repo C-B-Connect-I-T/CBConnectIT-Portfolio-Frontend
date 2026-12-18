@@ -6,6 +6,7 @@ import cbconnectit.portfolio.web.backdropGradient
 import cbconnectit.portfolio.web.data.models.domain.Experience
 import cbconnectit.portfolio.web.extensions.techStackSvg
 import cbconnectit.portfolio.web.primaryGradient
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.BoxShadow
 import com.varabyte.kobweb.compose.css.CSSLengthOrPercentageNumericValue
@@ -135,8 +136,9 @@ private fun ExperienceDetails(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = if (breakpoint > Breakpoint.MD) Alignment.End else Alignment.Start
     ) {
-        SpanText(
+        H3Heading(
             text = experience.formattedJobPosition,
+            typography = Typography.TitleLarge,
             modifier = Modifier
                 .fontSize(20.px)
                 .fontWeight(FontWeight.Bold)

@@ -4,18 +4,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import cbconnectit.portfolio.web.components.TitleLarge
 import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
+import cbconnectit.portfolio.web.components.H1Heading
 import cbconnectit.portfolio.web.components.table.DataTable
 import cbconnectit.portfolio.web.components.table.TableColumnDef
 import cbconnectit.portfolio.web.data.models.domain.Testimonial
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
+import cbconnectit.portfolio.web.styles.Typography
 import com.materialkobweb.utils.rememberViewModel
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.fillMaxWidth
+import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.core.Page
@@ -71,8 +74,9 @@ private fun TestimonialsPageContent(
             .maxWidth(1000.px)
             .padding(leftRight = 24.px, topBottom = 58.px)
     ) {
-        TitleLarge(
-            modifier = Modifier.padding(bottom = 48.px),
+        H1Heading(
+            modifier = Modifier.padding(bottom = 48.px).fontWeight(FontWeight.Medium),
+            typography = Typography.HeadlineMedium,
             text = "Testimonials",
             color = ColorMode.current.toColorScheme.onBackground
         )

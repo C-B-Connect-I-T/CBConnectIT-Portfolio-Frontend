@@ -4,9 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import cbconnectit.portfolio.web.components.H1Heading
+import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.format
@@ -156,8 +159,9 @@ fun ServiceBanner(service: Service?) {
                 .fillMaxWidth(if (breakpoint >= Breakpoint.MD) 80.percent else 90.percent)
                 .margin(topBottom = if (breakpoint >= Breakpoint.MD) 108.px else 56.px),
         ) {
-            SpanText(
+            H1Heading(
                 text = service?.title ?: "",
+                typography = Typography.HeadlineLarge,
                 modifier = Modifier
                     .color(ColorMode.current.toColorScheme.onPrimary)
                     .maxWidth(if (breakpoint > Breakpoint.MD) 65.percent else 85.percent)
@@ -222,8 +226,9 @@ fun SubServices(subService: Service, leftAligned: Boolean) {
                 Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(24.px)
             ) {
-                SpanText(
+                H2Heading(
                     text = subService.title,
+                    typography = Typography.HeadlineLarge,
                     modifier = Modifier
                         .fontSize(32.px)
                         .fontWeight(FontWeight.Bold)
