@@ -21,7 +21,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.runtime)
-            api("org.jetbrains.kotlinx:kotlinx-datetime:0.4.1")
+            api(project(":models"))
         }
         jsMain.dependencies {
             implementation(libs.compose.html.core)

@@ -2,9 +2,9 @@ package cbconnectit.portfolio.web
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import cbconnectit.portfolio.web.auth.AuthModule
+import cbconnectit.portfolio.web.auth.HttpAuthGateway
 import cbconnectit.portfolio.web.data.NetworkingConfig
-import cbconnectit.portfolio.web.data.TokenManager
-import cbconnectit.portfolio.web.data.repos.AuthRepo
 import cbconnectit.portfolio.web.styles.CbDarkColorScheme
 import cbconnectit.portfolio.web.styles.CbLightColorScheme
 import cbconnectit.portfolio.web.styles.InfoColor
@@ -92,18 +92,19 @@ fun updateTheme(ctx: InitSilkContext) {
 @App
 @Composable
 fun AppEntry(content: @Composable () -> Unit) {
+    AuthModule.init(HttpAuthGateway)
     NetworkingConfig.init(
         baseUrl = SiteGlobals.baseUrl,
-        refreshToken = { AuthRepo.refreshToken() },
+        refreshToken = { AuthModule.refreshSession() },
         onAuthFailure = {
             // The session can't be refreshed anymore: forget it and send the user home
-            TokenManager.clear()
+            AuthModule.setUnauthenticated()
             window.open("/", OpenLinkStrategy.IN_PLACE)
         }
     )
 
     LaunchedEffect(Unit) {
-        AuthRepo.checkAuthStatus()
+        AuthModule.refreshAuthStatus()
     }
 
     LaunchedEffect(SiteGlobals.environment) {

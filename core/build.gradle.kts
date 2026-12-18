@@ -21,7 +21,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.kotlinx.serialization.json)
-            api(project(":data"))
+            api(project(":models"))
             api(libs.material.kobweb)
         }
         jsMain.dependencies {

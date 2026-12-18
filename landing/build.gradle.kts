@@ -20,6 +20,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(project(":core"))
+            implementation(project(":data"))
         }
         jsMain.dependencies {
             implementation(libs.compose.html.core)
