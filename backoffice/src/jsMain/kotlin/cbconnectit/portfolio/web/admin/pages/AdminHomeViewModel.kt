@@ -3,10 +3,9 @@ package cbconnectit.portfolio.web.admin.pages
 import cbconnectit.portfolio.web.data.models.domain.User
 import cbconnectit.portfolio.web.data.repos.UserRepo
 import cbconnectit.portfolio.web.utils.MVI
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
+import cbconnectit.portfolio.web.utils.catchWithCancellation
+import com.materialkobweb.utils.Logger
+import com.materialkobweb.utils.ViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -16,9 +15,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class AdminHomeViewModel(
-    private val userRepo: UserRepo = UserRepo,
-    private val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-) : MVI<AdminHomeContract.State, AdminHomeContract.Intent, AdminHomeContract.Effect> {
+    private val userRepo: UserRepo = UserRepo
+) : ViewModel(), MVI<AdminHomeContract.State, AdminHomeContract.Intent, AdminHomeContract.Effect> {
     private val _state = MutableStateFlow(AdminHomeContract.State())
     override val state = _state.asStateFlow()
 
@@ -32,9 +30,11 @@ class AdminHomeViewModel(
             is AdminHomeContract.Intent.LoadInitialData -> {
                 _state.update { it.copy(isLoading = true) }
 
-                val currentUserDeferred = async { userRepo.getCurrentUser() }
-
-                val currentUser = currentUserDeferred.await()
+                // getCurrentUser throws on a failed request; an uncaught exception here would break recomposition.
+                val currentUser = catchWithCancellation(
+                    block = { userRepo.getCurrentUser() },
+                    onError = { Logger.error("AdminHomeViewModel", "Loading the current user failed", it) }
+                )
 
                 _state.update {
                     it.copy(

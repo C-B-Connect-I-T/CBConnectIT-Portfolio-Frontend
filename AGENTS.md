@@ -22,8 +22,8 @@ All content comes from the Ktor backend in the sibling repo `C-B-Connect-I-T/CBC
 
 - **Issues and milestones on GitHub** hold the work: see the
   [milestones](https://github.com/C-B-Connect-I-T/CBConnectIT-Portfolio-Frontend/milestones) for what is open and
-  in what order, then the issue itself. Several issues describe where the code is going (MaterialKobweb's
-  ViewModel #79, an `AuthModule` and a `models` module #80, tests #81, slug URLs #83); where this file and the code
+  in what order, then the issue itself. Several issues describe where the code is going (an `AuthModule`
+  and a `models` module #80, tests #81, slug URLs #83); where this file and the code
   disagree, the code is what exists today and the issue is the plan.
 - [`CONTEXT.md`](CONTEXT.md): the domain glossary. Use its terms; avoid the synonyms it lists.
 - [`docs/adr/`](docs/adr/): architectural decisions. Flag it explicitly if a change contradicts one.
@@ -38,7 +38,8 @@ If an issue and the code disagree in a way that matters, ask before building.
   `gradle/libs.versions.toml` (today Kotlin 2.4.10, Kobweb 0.25.1,
   Compose HTML 1.11.1); Gradle 9.7.1. Kept in step with KlantenStop.
 - **[MaterialKobweb](https://github.com/C-B-Connect-I-T/MaterialKobweb)**: our own Material 3 component library,
-  pulled from JitPack by commit hash. Besides widgets it provides `Logger`, `ToastManager` and `MaterialTheme`.
+  pulled from JitPack by commit hash. Besides widgets it provides `Logger`, `ToastManager`, `MaterialTheme`,
+  `ViewModel` and `rememberViewModel`.
 - **kotlinx.serialization** for JSON, **kotlinx-datetime**, `marked` (npm) for Markdown rendering.
 - **Detekt** 1.23.8, configured in `config/detekt/detekt.yml`, with a baseline per module.
 - **JDK 21 for the Gradle daemon.** `gradle/gradle-daemon-jvm.properties` asks for Java 21, so Gradle runs on a
@@ -56,8 +57,8 @@ site/          Composition root: AppEntry.kt (theme, NetworkingConfig.init, auth
 landing/       Public pages: home (pages/sections/*), projects, services, service detail, 404,
                PageLayout and public components (header, cards, contact form).
 backoffice/    /admin pages: login, dashboard, and an Index + Manage page per entity, AdminPageLayout.
-core/          Shared UI and plumbing: Navigation.kt (routes + auth guards), MVI.kt, ViewModel.kt,
-               ViewModelStore.kt (rememberViewModel), SiteGlobals, styles (ColorScheme), components
+core/          Shared UI and plumbing: Navigation.kt (routes + auth guards), MVI.kt (MVI,
+               catchWithCancellation), SiteGlobals, styles (ColorScheme), components
                (DataTable, Dialog, FileChooserWithPreview, ...), SVG icons, Res constants (utils/Constants.kt).
 data/          Networking and data: NetworkingConfig (HTTP helpers, 401 refresh), TokenManager (auth state),
                repos/ (one object per entity), RepoResult; commonMain holds DTOs and domain models.
@@ -76,11 +77,12 @@ models live in `data/src/commonMain`. See `docs/architecture/module-dependencies
    `State`, `Intent` and `Effect`), `XViewModel.kt` and `XPage.kt` (the `@Page` composable). The page renders
    `state`, sends `Intent`s and reacts to `Effect`s; logic lives in the ViewModel. Example:
    `backoffice/.../admin/pages/projects/manage/ManageProjects{Contract,ViewModel,Page}.kt`.
-2. **ViewModels extend `ViewModel()` and are created with `rememberViewModel { }`.** Both live in
-   `core/utils/` today (local copies; #79 replaces them with MaterialKobweb's). `rememberViewModel` keys on the
-   route path and caches across navigation (LRU of 50); use `cached = false` for create/edit forms. Some older
-   public pages (home, projects, services, service detail, admin home) still use `remember { }` and a
-   ViewModel that does not extend `ViewModel()`: don't copy that pattern into new code.
+2. **ViewModels extend `ViewModel()` and are created with `rememberViewModel { }`**, both from MaterialKobweb
+   (`com.materialkobweb.utils`). Use the ViewModel's own `coroutineScope`; never pass in or create a
+   `CoroutineScope`. `rememberViewModel` caches across navigation (LRU of 50) and keys on the route **path
+   only**, whatever its KDoc says: a page whose content depends on query parameters passes
+   `key = ctx.route.pathQueryAndFragment` (see `ServicePage`). Two cached ViewModels on one page need distinct
+   keys. Use `cached = false` for forms (create/edit pages, the login page, the contact form).
 3. **Wrap suspend calls in `catchWithCancellation`** (`core/utils/MVI.kt`) so `CancellationException` is
    always rethrown. Don't call suspend functions directly from a composable: use the ViewModel or
    `LaunchedEffect`.

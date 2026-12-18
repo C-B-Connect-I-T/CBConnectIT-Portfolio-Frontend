@@ -8,7 +8,7 @@ import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.unauthenticatedGuard
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.logoImage
-import cbconnectit.portfolio.web.utils.rememberViewModel
+import com.materialkobweb.utils.rememberViewModel
 import com.materialkobweb.components.widgets.DsEditableField
 import com.materialkobweb.components.widgets.FilledButton
 import cbconnectit.portfolio.web.styles.toColorScheme

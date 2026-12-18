@@ -2,7 +2,7 @@ package cbconnectit.portfolio.web.admin.pages.tags
 
 import cbconnectit.portfolio.web.data.repos.TagRepo
 import cbconnectit.portfolio.web.data.models.fold
-import cbconnectit.portfolio.web.utils.ViewModel
+import com.materialkobweb.utils.ViewModel
 import com.materialkobweb.components.toast.ToastManager
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -11,7 +11,7 @@ import cbconnectit.portfolio.web.components.TitleLarge
 import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
-import cbconnectit.portfolio.web.utils.rememberViewModel
+import com.materialkobweb.utils.rememberViewModel
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius
 import com.materialkobweb.components.widgets.DsEditableArea

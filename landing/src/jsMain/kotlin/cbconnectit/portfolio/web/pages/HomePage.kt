@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.pages.sections.AboutSection
@@ -15,6 +14,7 @@ import cbconnectit.portfolio.web.pages.sections.PortfolioSection
 import cbconnectit.portfolio.web.pages.sections.ServiceSection
 import cbconnectit.portfolio.web.pages.sections.TestimonialSection
 import cbconnectit.portfolio.web.utils.Res
+import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Alignment
@@ -32,7 +32,7 @@ import org.jetbrains.compose.web.css.px
 @Composable
 fun HomePage() {
     val ctx = rememberPageContext()
-    val viewModel = remember { HomeViewModel() }
+    val viewModel = rememberViewModel { HomeViewModel() }
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(Unit) {
