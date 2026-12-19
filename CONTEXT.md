@@ -55,3 +55,11 @@ _Avoid_: image URL, picture, attachment
 **Alt Text**:
 The human-readable description of a Media File for accessibility; admin forms ask for it next to every upload.
 _Avoid_: caption, image title
+
+**Heading Level**:
+The HTML tag (`h1`–`h6`) a heading renders as, fixing its place in the page outline for screen readers and search engines. Chosen from how deeply the content is nested on the page (one `h1` per page, no skipped levels), never from the wanted size (ADR-0004).
+_Avoid_: Heading size, title size
+
+**Typography Token**:
+A Material 3 type-scale style (`Typography.HeadlineLarge`, `Typography.TitleMedium`, ...) fixing font size, line-height and weight, independent of any Heading Level. Passed to an `HxHeading`'s `typography` parameter.
+_Avoid_: Title style, font preset

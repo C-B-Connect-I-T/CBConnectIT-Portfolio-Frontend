@@ -3,6 +3,7 @@ package cbconnectit.portfolio.web.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import cbconnectit.portfolio.web.data.models.domain.Testimonial
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Identifiers.TestimonialSectionClasses.content
 import cbconnectit.portfolio.web.utils.Identifiers.TestimonialSectionClasses.item
 import com.materialkobweb.components.Spacer
@@ -79,12 +80,12 @@ fun TestimonialCard(
                 Spacer(Modifier.width(12.px))
 
                 Column {
-                    SpanText(
+                    H3Heading(
                         text = testimonial.fullName,
+                        typography = Typography.TitleLarge,
                         modifier = Modifier
                             .fillMaxWidth()
                             .color(colorMode.toColorScheme.primary)
-                            .fontSize(22.px)
                             .fontWeight(FontWeight.Bold)
                     )
 

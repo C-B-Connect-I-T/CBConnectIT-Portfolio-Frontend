@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import cbconnectit.portfolio.web.navigation.SectionItem
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.svg.chevronRightSvg
 import cbconnectit.portfolio.web.utils.Identifiers.PropertyName.margin
 import cbconnectit.portfolio.web.utils.Identifiers.PropertyName.padding
@@ -101,8 +102,9 @@ fun SectionTitle(
                     .transition(Transition.of(padding, 1000.ms))
             )
 
-            SpanText(
+            H2Heading(
                 text = section.subtitle,
+                typography = Typography.HeadlineMedium,
                 modifier = Modifier
                     .textAlign(textAlignment)
                     .padding(

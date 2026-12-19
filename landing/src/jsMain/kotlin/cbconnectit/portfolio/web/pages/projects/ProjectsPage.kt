@@ -4,10 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.SocialBar
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Project
 import cbconnectit.portfolio.web.data.models.domain.Tag
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Identifiers
 import cbconnectit.portfolio.web.utils.Res
@@ -194,8 +196,9 @@ private fun ProjectSection(leftAligned: Boolean, project: Project) {
             )
 
             Column(Modifier.fillMaxWidth()) {
-                SpanText(
+                H2Heading(
                     text = project.title,
+                    typography = Typography.HeadlineLarge,
                     modifier = Modifier
                         .fontSize(32.px)
                         .fontWeight(FontWeight.Bold)

@@ -59,7 +59,8 @@ landing/       Public pages: home (pages/sections/*), projects, services, servic
 backoffice/    /admin pages: login, dashboard, and an Index + Manage page per entity, AdminPageLayout.
 core/          Shared UI and plumbing: auth/AuthModule.kt (auth state + AuthGateway), Navigation.kt (routes +
                auth guards), MVI.kt (MVI, catchWithCancellation), SiteGlobals, styles (ColorScheme), components
-               (DataTable, Dialog, FileChooserWithPreview, ...), SVG icons, Res constants (utils/Constants.kt).
+               (DataTable, Dialog, FileChooserWithPreview, H1Heading...H6Heading, ...), Typography tokens, SVG
+               icons, Res constants (utils/Constants.kt).
 data/          Networking only: NetworkingConfig (HTTP helpers, 401 refresh), repos/ (one object per entity),
                NetworkResponse, RepoResult. No auth state.
 models/        DTOs mirroring the backend and the domain models mapped from them. No HTTP, no UI.
@@ -110,6 +111,12 @@ depend on each other: `site` wires them together (ADR-0003). See `docs/architect
 10. **Styling with Modifiers and Silk styles**, no CSS files. Colours come from the M3 schemes in
     `core/styles/ColorScheme.kt` (`colorMode.toColorScheme`). Use `rememberBreakpoint()` for responsive layouts.
     Texts, icon paths and other constants go in the `Res` object in `core/utils/Constants.kt`.
+11. **Headings through `core/components/SemanticHeadings.kt`** (ADR-0004). Use `H1Heading`...`H6Heading`, not
+    a styled `SpanText` or a new raw `H1`...`H6`. Pick the level from the page outline (one `h1` per page, then
+    `h2`, `h3`, never skipping a level) and the look from a `Typography` token (`core/styles/Typography.kt`)
+    passed as `typography`. Never pick a level because of its size. A few raw tags remain (the projects page
+    title, the dashboard title, the service form's section titles); they have the right level and move over
+    when that code is touched.
 
 ## Build, test and check
 
@@ -230,4 +237,5 @@ See `docs/agents/triage-labels.md`.
 ### Domain docs
 
 Single-context repo: `CONTEXT.md` at the root and `docs/adr/` (ADR-0001 two-stage deployment, ADR-0002
-pre-built exports, ADR-0003 auth state in `core`). See `docs/agents/domain.md`.
+pre-built exports, ADR-0003 auth state in `core`, ADR-0004 heading level decoupled from typography). See
+`docs/agents/domain.md`.

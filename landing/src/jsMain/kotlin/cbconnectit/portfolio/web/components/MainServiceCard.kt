@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.extensions.getServiceTypeIcon
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.svg.chevronRightSvg
 import cbconnectit.portfolio.web.utils.Res
 import com.materialkobweb.components.Spacer
@@ -46,12 +47,11 @@ fun MainServiceCard(service: Service) {
         ) {
             service.getServiceTypeIcon(colorMode.toColorScheme.primary, Modifier.size(34.px))
 
-            SpanText(
+            H3Heading(
                 text = service.title,
+                typography = Typography.TitleLarge,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .margin(top = 0.px, bottom = 0.px)
-                    .fontSize(22.px)
                     .fontWeight(FontWeight.Bold)
             )
 

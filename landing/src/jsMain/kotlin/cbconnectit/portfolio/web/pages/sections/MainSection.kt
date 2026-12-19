@@ -2,10 +2,12 @@ package cbconnectit.portfolio.web.pages.sections
 
 import androidx.compose.runtime.Composable
 import cbconnectit.portfolio.web.components.Backdrop
+import cbconnectit.portfolio.web.components.H1Heading
 import cbconnectit.portfolio.web.components.SocialBar
 import cbconnectit.portfolio.web.data.models.domain.Link
 import cbconnectit.portfolio.web.models.enums.Social
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Constants.SECTION_WIDTH
 import cbconnectit.portfolio.web.utils.Res
@@ -29,6 +31,7 @@ import com.varabyte.kobweb.compose.ui.modifiers.fontSize
 import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.height
 import com.varabyte.kobweb.compose.ui.modifiers.id
+import com.varabyte.kobweb.compose.ui.modifiers.lineHeight
 import com.varabyte.kobweb.compose.ui.modifiers.margin
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.padding
@@ -44,6 +47,9 @@ import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.Text
+
+// The body's line-height: keeps the hero's original spacing, as the token's is tighter than this pinned size.
+private const val HERO_NAME_LINE_HEIGHT = 1.4
 
 @Composable
 fun MainSection(
@@ -98,11 +104,13 @@ private fun MainText(
                     .fontSize(if (breakpoint >= Breakpoint.LG) 36.px else 24.px)
             )
 
-            SpanText(
+            H1Heading(
                 text = Res.String.IntroductionName,
+                typography = Typography.DisplaySmall,
                 modifier = Modifier
                     .fillMaxWidth()
                     .fontSize(if (breakpoint >= Breakpoint.LG) 56.px else 36.px)
+                    .lineHeight(HERO_NAME_LINE_HEIGHT)
                     .color(ColorMode.current.toColorScheme.primary)
                     .fontWeight(FontWeight.Bolder)
             )
