@@ -4,11 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import cbconnectit.portfolio.web.components.H1Heading
+import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.ServiceTypeCard
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.models.enums.TechnologyStacks
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.markdownParagraph
@@ -156,8 +159,9 @@ private fun ServicesPageHeader(services: List<Service>) {
                     .fillMaxWidth(if (breakpoint >= Breakpoint.MD) 80.percent else 90.percent)
                     .margin(topBottom = if (breakpoint >= Breakpoint.MD) 108.px else 56.px)
             ) {
-                SpanText(
+                H1Heading(
                     text = Res.String.MyServices,
+                    typography = Typography.HeadlineLarge,
                     modifier = Modifier
                         .color(ColorMode.current.toColorScheme.onPrimary)
                         .maxWidth(if (breakpoint > Breakpoint.MD) 65.percent else 100.percent)
@@ -243,8 +247,9 @@ private fun ServicesPageList(service: Service, leftAligned: Boolean) {
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(24.px)
             ) {
-                SpanText(
+                H2Heading(
                     text = service.title,
+                    typography = Typography.HeadlineLarge,
                     modifier = Modifier
                         .fontSize(32.px)
                         .fontWeight(FontWeight.Bold)
@@ -283,8 +288,9 @@ private fun ServicesPageTechnologyStacks() {
             .maxWidth(Constants.SECTION_WIDTH.px),
         verticalArrangement = Arrangement.spacedBy(40.px)
     ) {
-        SpanText(
+        H2Heading(
             text = Res.String.TechnologyStacks,
+            typography = Typography.DisplayMedium,
             modifier = Modifier
                 .fillMaxWidth()
                 .textAlign(TextAlign.Center)

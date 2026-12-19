@@ -1,8 +1,10 @@
 package cbconnectit.portfolio.web.pages
 
 import androidx.compose.runtime.Composable
+import cbconnectit.portfolio.web.components.H1Heading
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Res
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.FilledButton
@@ -56,8 +58,9 @@ fun ErrorPage() {
 
                 Spacer(Modifier.height(8.px))
 
-                SpanText(
+                H1Heading(
                     text = Res.String.NotFoundTitle,
+                    typography = Typography.HeadlineLarge,
                     modifier = Modifier.fontSize(32.px)
                 )
 

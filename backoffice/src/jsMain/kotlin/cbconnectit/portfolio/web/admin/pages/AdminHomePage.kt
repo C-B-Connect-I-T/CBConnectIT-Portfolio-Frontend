@@ -4,11 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import cbconnectit.portfolio.web.admin.components.layout.AdminPageLayout
+import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.navigation.authenticatedGuard
+import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.Cursor
+import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -19,6 +22,7 @@ import com.varabyte.kobweb.compose.ui.modifiers.borderRadius
 import com.varabyte.kobweb.compose.ui.modifiers.color
 import com.varabyte.kobweb.compose.ui.modifiers.cursor
 import com.varabyte.kobweb.compose.ui.modifiers.fillMaxWidth
+import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.silk.components.navigation.Link
@@ -30,7 +34,6 @@ import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.H1
-import org.jetbrains.compose.web.dom.H3
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
 
@@ -127,9 +130,11 @@ private fun DashboardCard(
                 .cursor(Cursor.Pointer)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.px)) {
-                H3 {
-                    Text(title)
-                }
+                H2Heading(
+                    modifier = Modifier.fontWeight(FontWeight.Bold),
+                    typography = Typography.TitleLarge,
+                    text = title
+                )
                 SpanText(
                     text = subtitle,
                     modifier = Modifier.color(colorScheme.onSurface)

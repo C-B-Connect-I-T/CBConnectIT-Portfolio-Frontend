@@ -35,7 +35,7 @@ fun ContactSection() {
     ) {
         SectionTitle(
             modifier = Modifier.fillMaxWidth(),
-            section = Navigation.Screen.Home.AboutSection,
+            section = Navigation.Screen.Home.ContactSection,
             alignment = Alignment.CenterHorizontally
         )
 
