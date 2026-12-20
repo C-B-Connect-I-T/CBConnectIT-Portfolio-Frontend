@@ -6,7 +6,10 @@ import androidx.compose.runtime.collectAsState
 import cbconnectit.portfolio.web.auth.AuthModule
 import cbconnectit.portfolio.web.data.models.domain.Tag
 import cbconnectit.portfolio.web.utils.Identifiers
+import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
+import cbconnectit.portfolio.web.utils.UpdatePageSeo
+import cbconnectit.portfolio.web.utils.documentTitle
 import cbconnectit.portfolio.web.utils.encodeReturnUrl
 import cbconnectit.portfolio.web.utils.joinToStringIndexed
 import com.materialkobweb.components.widgets.DsSpinner
@@ -112,6 +115,8 @@ fun logout(doNavigation: Boolean = true) = logoutScope.launch {
 // e.g. a logged in user can't really benefit of the login and register pages, so they should be redirected to the home page if they try to access those routes while being logged in
 @Composable
 fun unauthenticatedGuard(content: @Composable () -> Unit) {
+    NoIndexGuardedPage()
+
     val authStatus = AuthModule.authStatus.collectAsState()
     val isAuthenticated = authStatus.value?.authenticated
 
@@ -142,6 +147,8 @@ fun unauthenticatedGuard(content: @Composable () -> Unit) {
 // If user is not logged in, redirect to login page with returnTo parameter
 @Composable
 fun authenticatedGuard(content: @Composable () -> Unit) {
+    NoIndexGuardedPage()
+
     val authStatus = AuthModule.authStatus.collectAsState()
     val isAuthenticated = authStatus.value?.authenticated
 
@@ -169,4 +176,16 @@ fun authenticatedGuard(content: @Composable () -> Unit) {
 
         else -> content()
     }
+}
+
+/**
+ * Pages behind a guard (the back office and its login) are never indexed. Set here, before the guard decides what to
+ * show, because the exported HTML of these pages is only the guard's spinner.
+ */
+@Composable
+private fun NoIndexGuardedPage() {
+    UpdatePageSeo(
+        title = documentTitle(Res.String.AdminTitle),
+        seo = PageSeoConfig(description = Res.String.AdminSeoDescription, indexable = false)
+    )
 }

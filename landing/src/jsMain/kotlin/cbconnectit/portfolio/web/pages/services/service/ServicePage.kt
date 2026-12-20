@@ -11,6 +11,7 @@ import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
+import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.format
 import cbconnectit.portfolio.web.utils.markdownParagraph
@@ -93,7 +94,8 @@ fun ServicePageContent(
 
     PageLayout(
         modifier = Modifier.fillMaxSize(),
-        title = Res.String.SubServicesDocumentTitle.format(service?.title),
+        title = service?.let { Res.String.SubServicesDocumentTitle.format(it.title) } ?: Res.String.ServiceDocumentTitle,
+        seo = service.toPageSeoConfig(),
         showMenuItems = false,
     ) {
         Column(
@@ -130,6 +132,18 @@ fun ServicePageContent(
             }
         }
     }
+}
+
+/**
+ * Only a loaded service is indexable, under its own URL: the exported `/services/service/` shell, a loading page and an
+ * unknown service id are `noindex`.
+ */
+private fun Service?.toPageSeoConfig(): PageSeoConfig = when (this) {
+    null -> PageSeoConfig(description = Res.String.ServicesSeoDescription, indexable = false)
+    else -> PageSeoConfig(
+        description = shortDescription?.takeIf { it.isNotBlank() } ?: Res.String.ServiceSeoDescription.format(title),
+        canonicalPath = Navigation.Screen.Services.getService(id),
+    )
 }
 
 @Composable

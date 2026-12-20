@@ -170,8 +170,14 @@ The backend runs on the same host names, so `BASE_URL` equals the site URL per e
 ## Gotchas
 
 - `@Page` paths are set by the annotation, not the file location; the home page is `@Page("/index")`.
-- `<html lang>` is set to `nl` in `AppEntry`, but the site's copy is English and a few admin toasts are Dutch.
-  Keep new copy in English unless an issue says otherwise.
+- `<html lang>` is `en` (`AppEntry` and `kobweb.app.index`); a few admin toasts are still Dutch. Keep new copy in
+  English and in `Res.String`; a Dutch version would get its own `/nl/` pages.
+- **SEO** (#55): every public page passes a `PageSeoConfig` (unique description, optional canonical path) to
+  `PageLayout`, which calls `UpdatePageSeo` (`core/utils/SeoHead.kt`) for robots, canonical, Open Graph, Twitter and
+  the `Person`/`WebSite` JSON-LD. Pages are `noindex` unless `ENVIRONMENT` is `production`; `/admin` and every
+  page behind an auth guard always are. `robots.txt`, `sitemap.xml` (index) and `sitemap-static.xml` live in
+  `site/src/jsMain/resources/public/`; add a new public page to `sitemap-static.xml`. The backend serves
+  `/sitemap-projects.xml` and `/sitemap-services.xml` (Backend #67), proxied by nginx.
 - Colour mode is stored in localStorage under `cbconnectit:app:colorMode`; an inline script in `AppEntry`
   applies it before first paint on exported pages.
 - Admin write routes on the backend need any logged-in user; only admins can create users, so in practice only

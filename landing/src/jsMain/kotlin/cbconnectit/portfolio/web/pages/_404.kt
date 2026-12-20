@@ -5,6 +5,7 @@ import cbconnectit.portfolio.web.components.H1Heading
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.styles.Typography
+import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.FilledButton
@@ -41,6 +42,7 @@ fun ErrorPage() {
     PageLayout(
         modifier = Modifier.fillMaxSize(),
         title = Res.String.NotFoundDocumentTitle,
+        seo = PageSeoConfig(description = Res.String.NotFoundSeoDescription, indexable = false),
         showMenuItems = false
     ) {
         Box(

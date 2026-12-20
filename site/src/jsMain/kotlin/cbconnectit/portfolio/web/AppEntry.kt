@@ -54,8 +54,8 @@ fun updateTheme(ctx: InitSilkContext) {
 
     ctx.config.initialColorMode = colorMode
 
-    // Set document language to Dutch so browsers and search engines know the language.
-    document.documentElement?.setAttribute("lang", "nl")
+    // The site's copy is English. A Dutch version, when it comes, gets its own `/nl/` pages.
+    document.documentElement?.setAttribute("lang", "en")
 
     // Script which runs at load time that needs to be kept in sync with `initialColorMode` above. This code checks
     // if the user's local color mode preference is different from what was exported by Kobweb, replacing it if

@@ -13,6 +13,7 @@ import cbconnectit.portfolio.web.models.enums.TechnologyStacks
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
+import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
@@ -102,7 +103,8 @@ fun ServicesPageContent(
 ) {
     PageLayout(
         modifier = Modifier.fillMaxSize(),
-        title = Res.String.ServiceDocumentTitle,
+        title = Res.String.ServicesSeoTitle,
+        seo = PageSeoConfig(description = Res.String.ServicesSeoDescription),
         showMenuItems = false,
     ) {
         Column(

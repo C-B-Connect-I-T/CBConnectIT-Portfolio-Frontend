@@ -15,6 +15,12 @@ version = "0.1.0-SNAPSHOT"
 
 kobweb {
     app {
+        index {
+            // Fallback for the exported HTML; every page replaces it with its own (UpdatePageSeo)
+            description.set("C.B. Connect I.T. is the freelance business of Christiano Bolla, an Android and mobile developer building native apps, web apps and backends.")
+            lang.set("en")
+        }
+
         globals.put("BASE_URL", System.getenv("BASE_URL") ?: "")
         globals.put("ENVIRONMENT", System.getenv("ENVIRONMENT") ?: "development")
     }

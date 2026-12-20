@@ -10,8 +10,9 @@ import cbconnectit.portfolio.web.components.BackToTopButton
 import cbconnectit.portfolio.web.components.LandingHeader
 import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.pages.sections.FooterSection
-import cbconnectit.portfolio.web.utils.Res
-import cbconnectit.portfolio.web.utils.format
+import cbconnectit.portfolio.web.utils.PageSeoConfig
+import cbconnectit.portfolio.web.utils.UpdatePageSeo
+import cbconnectit.portfolio.web.utils.documentTitle
 import cbconnectit.portfolio.web.utils.logoImage
 import com.materialkobweb.components.DsPageLayout
 import com.materialkobweb.components.sections.NavigationItem
@@ -28,9 +29,13 @@ import org.jetbrains.compose.web.css.px
 fun PageLayout(
     modifier: Modifier = Modifier,
     title: String,
+    seo: PageSeoConfig,
     showMenuItems: Boolean = true,
     content: @Composable () -> Unit
 ) {
+    val fullTitle = documentTitle(title)
+    UpdatePageSeo(title = fullTitle, seo = seo)
+
     val breakpoint = rememberBreakpoint()
     var overflowMenuOpened by remember { mutableStateOf(false) }
 
@@ -41,7 +46,7 @@ fun PageLayout(
 
     DsPageLayout(
         modifier = modifier,
-        title = Res.String.DocumentTitle.format(title),
+        title = fullTitle,
         header = {
             LandingHeader(showMenuItems) {
                 overflowMenuOpened = true
