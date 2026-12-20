@@ -226,7 +226,7 @@ private fun ServicesPageList(service: Service, leftAligned: Boolean) {
             Modifier
                 .fillMaxWidth(if (breakpoint >= Breakpoint.MD) 80.percent else 100.percent)
                 .maxWidth(Constants.SECTION_WIDTH.px)
-                .id(service.id)
+                .id(service.slug)
                 .scrollMargin(top = Constants.HEADER_HEIGHT.px)
                 .display(DisplayStyle.Flex)
                 .flexDirection(if (breakpoint > Breakpoint.MD) FlexDirection.Row else FlexDirection.Column)
@@ -266,7 +266,7 @@ private fun ServicesPageList(service: Service, leftAligned: Boolean) {
                 )
 
                 A(
-                    href = Navigation.Screen.Services.getService(service.id),
+                    href = Navigation.Screen.Services.getService(service.slug),
                     attrs = Modifier
                         .textDecorationLine(TextDecorationLine.None)
                         .toAttrs()

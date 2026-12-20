@@ -3,8 +3,9 @@ package cbconnectit.portfolio.web.components
 import androidx.compose.runtime.Composable
 import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.extensions.getServiceTypeIcon
-import com.materialkobweb.components.Spacer
+import cbconnectit.portfolio.web.navigation.Navigation
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.components.Spacer
 import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.css.Transition
@@ -40,7 +41,7 @@ fun ServiceTypeCard(
     service: Service
 ) {
     Link(
-        "#${service.id}",
+        Navigation.Screen.Services.getServiceSection(service.slug),
         ServicesTypeCardStyle.toModifier()
             .fillMaxWidth()
             .textDecorationLine(TextDecorationLine.None)

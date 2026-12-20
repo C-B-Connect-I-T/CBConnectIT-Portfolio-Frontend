@@ -86,7 +86,7 @@ class ManageServicesViewModel(
     private suspend fun loadServiceIfNeeded() {
         val editId = serviceId ?: return
 
-        serviceRepo.getServiceById(editId).fold(
+        serviceRepo.getService(editId).fold(
             onSuccess = { loadedService ->
                 val inferredParentServiceId = inferParentServiceId(
                     serviceId = loadedService.id,

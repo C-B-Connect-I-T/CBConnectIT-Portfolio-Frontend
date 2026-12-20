@@ -11,8 +11,8 @@ import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.UpdatePageSeo
 import cbconnectit.portfolio.web.utils.documentTitle
 import cbconnectit.portfolio.web.utils.encodeReturnUrl
-import cbconnectit.portfolio.web.utils.joinToStringIndexed
 import com.materialkobweb.components.widgets.DsSpinner
+import com.varabyte.kobweb.browser.uri.encodeURIComponent
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
@@ -41,12 +41,24 @@ sealed class Navigation(val route: String) {
         }
 
         data object Services : Screen("/services") {
-            fun getService(id: String) = "$route/service/?serviceId=$id"
+            /** The Service Page, by Canonical Slug (ADR-0005). An id works too, and the page swaps it for the slug. */
+            fun getService(slug: String) = "$route/${encodeURIComponent(slug)}"
+
+            /** The anchor of one service's section on the services page itself. */
+            fun getServiceSection(slug: String) = "#${encodeURIComponent(slug)}"
         }
 
         data object Projects : Screen("/projects") {
-            fun getByTagQuery(tags: List<Tag>) = "$route/?${tags.joinToStringIndexed("&") { index, tag -> "${Identifiers.PathParams.Tag}$index=${tag.id}" }}"
-            fun getProject(id: String) = "$route/?projectId=$id"
+            /** The projects list filtered on [tags], by Canonical Slug: `/projects?tags=android,kotlin` (ADR-0005). */
+            fun getByTagQuery(tags: List<Tag>): String =
+                if (tags.isEmpty()) {
+                    route
+                } else {
+                    "$route?${Identifiers.PathParams.Tags}=" + tags.joinToString(",") { encodeURIComponent(it.slug) }
+                }
+
+            /** The Project Page, by Canonical Slug (ADR-0005). An id works too, and the page swaps it for the slug. */
+            fun getProject(slug: String) = "$route/${encodeURIComponent(slug)}"
         }
 
         sealed class Admin(route: String) : Screen("/admin$route") {

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import cbconnectit.portfolio.web.components.SectionTitle
 import cbconnectit.portfolio.web.data.models.domain.Project
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.styles.toColorScheme
 import cbconnectit.portfolio.web.svg.chevronRightSvg
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Res
@@ -11,15 +12,14 @@ import cbconnectit.portfolio.web.utils.maxLines
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius
 import com.materialkobweb.components.widgets.TextButton
-import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.Background
 import com.varabyte.kobweb.compose.css.BackgroundImage
 import com.varabyte.kobweb.compose.css.BackgroundPosition
 import com.varabyte.kobweb.compose.css.BackgroundSize
 import com.varabyte.kobweb.compose.css.CSSPosition
 import com.varabyte.kobweb.compose.css.Cursor
+import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.css.UserSelect
-import com.varabyte.kobweb.compose.css.Visibility
 import com.varabyte.kobweb.compose.css.functions.linearGradient
 import com.varabyte.kobweb.compose.css.functions.url
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -52,9 +52,10 @@ import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.compose.ui.modifiers.scrollMargin
 import com.varabyte.kobweb.compose.ui.modifiers.setVariable
 import com.varabyte.kobweb.compose.ui.modifiers.size
+import com.varabyte.kobweb.compose.ui.modifiers.textDecorationLine
 import com.varabyte.kobweb.compose.ui.modifiers.userSelect
-import com.varabyte.kobweb.compose.ui.modifiers.visibility
 import com.varabyte.kobweb.compose.ui.modifiers.width
+import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.silk.components.forms.ButtonSize
 import com.varabyte.kobweb.silk.components.forms.ButtonVars
 import com.varabyte.kobweb.silk.components.text.SpanText
@@ -65,13 +66,13 @@ import com.varabyte.kobweb.silk.style.selectors.hover
 import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.breakpoint.rememberBreakpoint
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
-import kotlinx.browser.window
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexDirection
 import org.jetbrains.compose.web.css.FlexWrap
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
+import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Text
 
 @Composable
@@ -169,23 +170,28 @@ fun PortfolioSection(
                         }
                     }
 
-                    TextButton(
-                        modifier = Modifier
-                            .setVariable(ButtonVars.Color, ColorMode.current.toColorScheme.inverseOnSurface)
-                            .border(1.px, LineStyle.Solid, ColorMode.current.toColorScheme.onPrimary)
-                            .visibility(Visibility.Hidden),
-                        borderRadius = DsBorderRadius(6.px),
-                        size = ButtonSize.SM,
-                        onClick = {
-                            //TODO: add navigation!
-                            window.alert("Navigate to Project details")
+                    selectedWork?.let { project ->
+                        A(
+                            href = Navigation.Screen.Projects.getProject(project.slug),
+                            attrs = Modifier
+                                .textDecorationLine(TextDecorationLine.None)
+                                .toAttrs()
+                        ) {
+                            TextButton(
+                                modifier = Modifier
+                                    .setVariable(ButtonVars.Color, ColorMode.current.toColorScheme.inverseOnSurface)
+                                    .border(1.px, LineStyle.Solid, ColorMode.current.toColorScheme.onPrimary),
+                                borderRadius = DsBorderRadius(6.px),
+                                size = ButtonSize.SM,
+                                onClick = {}
+                            ) {
+                                Text(Res.String.ReadMore)
+
+                                Spacer(Modifier.width(8.px))
+
+                                chevronRightSvg(Modifier.minSize(18.px).maxSize(18.px).size(18.px).margin(top = 2.px))
+                            }
                         }
-                    ) {
-                        Text(Res.String.ReadMore)
-
-                        Spacer(Modifier.width(8.px))
-
-                        chevronRightSvg(Modifier.minSize(18.px).maxSize(18.px).size(18.px).margin(top = 2.px))
                     }
                 }
             }

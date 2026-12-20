@@ -18,20 +18,35 @@ class NavigationTest {
     }
 
     @Test
-    fun serviceDetailRouteUsesTheServiceIdQuery() {
-        assertEquals("/services/service/?serviceId=s-1", Navigation.Screen.Services.getService("s-1"))
+    fun servicePageRouteUsesTheSlugAsPathSegment() {
+        assertEquals("/services/android-development", Navigation.Screen.Services.getService("android-development"))
     }
 
     @Test
-    fun projectRouteUsesTheProjectIdQuery() {
-        assertEquals("/projects/?projectId=p-1", Navigation.Screen.Projects.getProject("p-1"))
+    fun serviceSectionAnchorUsesTheSlug() {
+        assertEquals("#android-development", Navigation.Screen.Services.getServiceSection("android-development"))
     }
 
     @Test
-    fun tagQueryNumbersEveryTagFromOne() {
+    fun projectPageRouteUsesTheSlugAsPathSegment() {
+        assertEquals("/projects/pokedex", Navigation.Screen.Projects.getProject("pokedex"))
+    }
+
+    @Test
+    fun aSlugIsEncodedAsOnePathSegment() {
+        assertEquals("/projects/a%2Fb%20c", Navigation.Screen.Projects.getProject("a/b c"))
+    }
+
+    @Test
+    fun tagQueryListsTheTagSlugsCommaSeparated() {
         val route = Navigation.Screen.Projects.getByTagQuery(listOf(tag("a"), tag("b")))
 
-        assertEquals("/projects/?tag1=a&tag2=b", route)
+        assertEquals("/projects?tags=tag-a,tag-b", route)
+    }
+
+    @Test
+    fun tagQueryWithoutTagsIsTheUnfilteredList() {
+        assertEquals("/projects", Navigation.Screen.Projects.getByTagQuery(emptyList()))
     }
 
     @Test

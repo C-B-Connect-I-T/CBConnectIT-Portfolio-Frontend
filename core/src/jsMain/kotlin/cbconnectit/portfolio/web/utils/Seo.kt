@@ -1,5 +1,7 @@
 package cbconnectit.portfolio.web.utils
 
+import cbconnectit.portfolio.web.data.models.domain.Project
+import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.navigation.Navigation
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
@@ -17,11 +19,18 @@ import kotlinx.serialization.json.putJsonObject
  * `null` means the page's own route path without its query, which suits pages whose query only filters.
  * @param indexable `false` for pages that must never be indexed (404, admin, a detail page whose content did not
  * load). Even when `true`, only the production environment is indexable, see [robotsContent].
+ * @param imageUrl the absolute `og:image` for link previews; `null` means the site's main image.
+ * @param ogType the `og:type`: `website`, or `article` for a Project or Service Page.
+ * @param structuredData extra JSON-LD for this page (for example [projectJsonLd] and [breadcrumbJsonLd]), written
+ * next to the site-wide `Person` and `WebSite` graph, and only on indexable pages.
  */
 data class PageSeoConfig(
     val description: String,
     val canonicalPath: String? = null,
     val indexable: Boolean = true,
+    val imageUrl: String? = null,
+    val ogType: String = "website",
+    val structuredData: List<JsonObject> = emptyList(),
 )
 
 object Seo {
@@ -97,4 +106,69 @@ fun personAndWebsiteJsonLd(siteOrigin: String): JsonObject {
             )
         }
     }
+}
+
+private const val SCHEMA_CONTEXT = "https://schema.org"
+
+/**
+ * A Project as a schema.org `CreativeWork`, matching the backend's Crawler Page for the same project, so search
+ * engines see the same thing whether they render the page or get the Crawler Page.
+ */
+fun projectJsonLd(siteOrigin: String, project: Project, description: String): JsonObject {
+    val url = absoluteUrl(siteOrigin, Navigation.Screen.Projects.getProject(project.slug))
+
+    return buildJsonObject {
+        put("@context", SCHEMA_CONTEXT)
+        put("@type", "CreativeWork")
+        put("@id", url)
+        put("name", project.title)
+        put("description", description)
+        put("url", url)
+        (project.bannerImage ?: project.image)?.let { put("image", it.url) }
+        project.tags.map { it.name }.takeIf { it.isNotEmpty() }?.let { put("keywords", it.joinToString(", ")) }
+        put("creator", siteOrganization(siteOrigin))
+    }
+}
+
+/** A Service as a schema.org `Service`, matching the backend's Crawler Page for the same service. */
+fun serviceJsonLd(siteOrigin: String, service: Service, description: String): JsonObject {
+    val url = absoluteUrl(siteOrigin, Navigation.Screen.Services.getService(service.slug))
+
+    return buildJsonObject {
+        put("@context", SCHEMA_CONTEXT)
+        put("@type", "Service")
+        put("@id", url)
+        put("name", service.title)
+        put("description", description)
+        put("url", url)
+        (service.bannerImage ?: service.image)?.let { put("image", it.url) }
+        put("provider", siteOrganization(siteOrigin))
+    }
+}
+
+/** One step of a breadcrumb trail: its name and its path on this site. */
+data class Breadcrumb(val name: String, val path: String)
+
+/** A schema.org `BreadcrumbList` for [breadcrumbs], from the home page down to the current page. */
+fun breadcrumbJsonLd(siteOrigin: String, breadcrumbs: List<Breadcrumb>): JsonObject = buildJsonObject {
+    put("@context", SCHEMA_CONTEXT)
+    put("@type", "BreadcrumbList")
+    putJsonArray("itemListElement") {
+        breadcrumbs.forEachIndexed { index, breadcrumb ->
+            add(
+                buildJsonObject {
+                    put("@type", "ListItem")
+                    put("position", index + 1)
+                    put("name", breadcrumb.name)
+                    put("item", absoluteUrl(siteOrigin, breadcrumb.path))
+                }
+            )
+        }
+    }
+}
+
+private fun siteOrganization(siteOrigin: String): JsonObject = buildJsonObject {
+    put("@type", "Organization")
+    put("name", Res.String.SiteName)
+    put("url", absoluteUrl(siteOrigin, "/"))
 }

@@ -7,6 +7,8 @@ interface ServiceContract : MVI<ServiceContract.State, ServiceContract.Intent, S
     data class State(
         val isLoading: Boolean = false,
         val service: Service? = null,
+        /** The slug (or id) in the URL names no service: the page shows the 404 content. */
+        val notFound: Boolean = false,
     )
 
     sealed class Intent {

@@ -71,7 +71,7 @@ class ManageProjectsViewModel(
     private suspend fun loadProjectIfNeeded() {
         val editId = projectId ?: return
 
-        projectRepo.getProjectById(editId).fold(
+        projectRepo.getProject(editId).fold(
             onSuccess = { loadedProject ->
                 updateState {
                     it.copy(

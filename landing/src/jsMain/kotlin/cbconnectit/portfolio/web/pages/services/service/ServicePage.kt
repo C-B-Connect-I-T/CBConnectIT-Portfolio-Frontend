@@ -1,40 +1,37 @@
 package cbconnectit.portfolio.web.pages.services.service
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import cbconnectit.portfolio.web.components.H1Heading
+import cbconnectit.portfolio.web.components.DetailBanner
 import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.pages.ErrorPage
 import cbconnectit.portfolio.web.styles.Typography
+import cbconnectit.portfolio.web.utils.Breadcrumb
 import cbconnectit.portfolio.web.utils.Constants
+import cbconnectit.portfolio.web.utils.Identifiers
 import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
+import cbconnectit.portfolio.web.utils.breadcrumbJsonLd
 import cbconnectit.portfolio.web.utils.format
 import cbconnectit.portfolio.web.utils.markdownParagraph
-import com.materialkobweb.components.Spacer
+import cbconnectit.portfolio.web.utils.serviceJsonLd
+import cbconnectit.portfolio.web.utils.siteOrigin
 import com.materialkobweb.components.widgets.FilledButton
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.materialkobweb.utils.rememberViewModel
-import com.varabyte.kobweb.compose.css.Background
-import com.varabyte.kobweb.compose.css.BackgroundImage
-import com.varabyte.kobweb.compose.css.BackgroundPosition
-import com.varabyte.kobweb.compose.css.BackgroundSize
-import com.varabyte.kobweb.compose.css.CSSPosition
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.TextDecorationLine
-import com.varabyte.kobweb.compose.css.functions.linearGradient
-import com.varabyte.kobweb.compose.css.functions.url
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.alignItems
-import com.varabyte.kobweb.compose.ui.modifiers.background
 import com.varabyte.kobweb.compose.ui.modifiers.backgroundColor
 import com.varabyte.kobweb.compose.ui.modifiers.color
 import com.varabyte.kobweb.compose.ui.modifiers.display
@@ -44,7 +41,6 @@ import com.varabyte.kobweb.compose.ui.modifiers.flexDirection
 import com.varabyte.kobweb.compose.ui.modifiers.fontSize
 import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.gap
-import com.varabyte.kobweb.compose.ui.modifiers.height
 import com.varabyte.kobweb.compose.ui.modifiers.margin
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.order
@@ -56,8 +52,8 @@ import com.varabyte.kobweb.compose.ui.thenIf
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.core.rememberPageContext
+import com.varabyte.kobweb.navigation.UpdateHistoryMode
 import com.varabyte.kobweb.silk.components.graphics.Image
-import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
 import com.varabyte.kobweb.silk.theme.breakpoint.rememberBreakpoint
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
@@ -70,19 +66,31 @@ import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
 
-@Page("/services/service")
+/**
+ * The Service Page of one top-level service, at `/services/{slug}` (ADR-0005). An id in place of the slug (from a
+ * Legacy ID URL) loads the same service and is then replaced by its Canonical Slug.
+ */
+@Page("/services/{slug}")
 @Composable
 fun ServicePage() {
     val ctx = rememberPageContext()
+    val slugOrId = ctx.route.params.getValue(Identifiers.PathParams.Slug)
 
-    val serviceId = remember(ctx.route) {
-        ctx.route.params["serviceId"]
-    }
-
-    val viewModel = rememberViewModel(key = ctx.route.pathQueryAndFragment) { ServiceViewModel(serviceId) }
+    val viewModel = rememberViewModel(key = ctx.route.pathQueryAndFragment) { ServiceViewModel(slugOrId) }
     val state by viewModel.state.collectAsState()
 
-    ServicePageContent(state = state)
+    LaunchedEffect(state.service?.slug, slugOrId) {
+        val slug = state.service?.slug
+        if (slug != null && slug != slugOrId) {
+            ctx.router.navigateTo(Navigation.Screen.Services.getService(slug), UpdateHistoryMode.REPLACE)
+        }
+    }
+
+    if (state.notFound) {
+        ErrorPage()
+    } else {
+        ServicePageContent(state = state)
+    }
 }
 
 @Composable
@@ -103,7 +111,12 @@ fun ServicePageContent(
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ServiceBanner(service)
+            DetailBanner(
+                title = service?.title ?: "",
+                bannerImageUrl = service?.bannerImage?.url,
+                description = service?.bannerDescription,
+                breadcrumbs = service?.let(::serviceBreadcrumbs).orEmpty(),
+            )
 
             val subServices = service?.subServices
             Column(
@@ -134,70 +147,30 @@ fun ServicePageContent(
     }
 }
 
+private fun serviceBreadcrumbs(service: Service) = listOf(
+    Breadcrumb(Res.String.Home, Navigation.Screen.Home.route),
+    Breadcrumb(Res.String.ServiceDocumentTitle, Navigation.Screen.Services.route),
+    Breadcrumb(service.title, Navigation.Screen.Services.getService(service.slug)),
+)
+
 /**
- * Only a loaded service is indexable, under its own URL: the exported `/services/service/` shell, a loading page and an
- * unknown service id are `noindex`.
+ * Only a loaded service is indexable, under its Canonical Slug URL: a loading page, a failed load and an unknown slug
+ * are `noindex`.
  */
 private fun Service?.toPageSeoConfig(): PageSeoConfig = when (this) {
     null -> PageSeoConfig(description = Res.String.ServicesSeoDescription, indexable = false)
-    else -> PageSeoConfig(
-        description = shortDescription?.takeIf { it.isNotBlank() } ?: Res.String.ServiceSeoDescription.format(title),
-        canonicalPath = Navigation.Screen.Services.getService(id),
-    )
-}
-
-@Composable
-fun ServiceBanner(service: Service?) {
-    val breakpoint = rememberBreakpoint()
-
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                Background.of(
-                    image = BackgroundImage.of(url(service?.bannerImage?.url ?: Res.Image.imagePlaceholder)),
-                    size = BackgroundSize.Cover,
-                    position = BackgroundPosition.of(CSSPosition(50.percent, 50.percent))
-                ),
-                Background.of(
-                    BackgroundImage.of(
-                        linearGradient(ColorMode.current.toColorScheme.primary.toRgb().copy(alpha = 210), ColorMode.current.toColorScheme.primary.toRgb().copy(alpha = 210))
-                    )
-                )
-            )
-    ) {
-        Column(
-            Modifier
-                .maxWidth(Constants.SECTION_WIDTH.px)
-                .fillMaxWidth(if (breakpoint >= Breakpoint.MD) 80.percent else 90.percent)
-                .margin(topBottom = if (breakpoint >= Breakpoint.MD) 108.px else 56.px),
-        ) {
-            H1Heading(
-                text = service?.title ?: "",
-                typography = Typography.HeadlineLarge,
-                modifier = Modifier
-                    .color(ColorMode.current.toColorScheme.onPrimary)
-                    .maxWidth(if (breakpoint > Breakpoint.MD) 65.percent else 85.percent)
-                    .fontSize(32.px)
-                    .fontWeight(FontWeight.Bold)
-            )
-
-            Spacer(Modifier.height(12.px))
-
-            service?.bannerDescription?.let {
-                P(
-                    attrs = Modifier
-                        .color(ColorMode.current.toColorScheme.onPrimary)
-                        .maxWidth(if (breakpoint > Breakpoint.MD) 65.percent else 85.percent)
-                        .margin(topBottom = 0.px)
-                        .fontSize(22.px)
-                        .toAttrs {
-                            markdownParagraph(it)
-                        }
-                )
-            }
-        }
+    else -> {
+        val description = shortDescription?.takeIf { it.isNotBlank() } ?: Res.String.ServiceSeoDescription.format(title)
+        PageSeoConfig(
+            description = description,
+            canonicalPath = Navigation.Screen.Services.getService(slug),
+            imageUrl = (bannerImage ?: image)?.url,
+            ogType = "article",
+            structuredData = listOf(
+                serviceJsonLd(siteOrigin, this, description),
+                breadcrumbJsonLd(siteOrigin, serviceBreadcrumbs(this)),
+            ),
+        )
     }
 }
 

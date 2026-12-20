@@ -6,6 +6,7 @@ import cbconnectit.portfolio.web.data.extensions.buildFormData
 import cbconnectit.portfolio.web.data.extensions.toRepoResult
 import cbconnectit.portfolio.web.data.getRequest
 import cbconnectit.portfolio.web.data.models.NetworkResponse
+import cbconnectit.portfolio.web.data.models.RepoErrorKind
 import cbconnectit.portfolio.web.data.models.RepoResult
 import cbconnectit.portfolio.web.data.models.domain.Project
 import cbconnectit.portfolio.web.data.models.domain.toProject
@@ -15,6 +16,7 @@ import cbconnectit.portfolio.web.data.models.dto.responses.ErrorResponse
 import cbconnectit.portfolio.web.data.models.dto.responses.ProjectDto
 import cbconnectit.portfolio.web.data.postRequest
 import cbconnectit.portfolio.web.data.putRequest
+import com.varabyte.kobweb.browser.uri.encodeURIComponent
 import org.w3c.files.File
 
 object ProjectRepo {
@@ -31,8 +33,9 @@ object ProjectRepo {
         )
     }
 
-    suspend fun getProjectById(id: String): RepoResult<Project> {
-        val response: NetworkResponse<ProjectDto, ErrorResponse> = getRequest("$projectUrl/$id")
+    /** Reads one project by its Canonical Slug or its id (the backend accepts either); an unknown one is [RepoErrorKind.NOT_FOUND]. */
+    suspend fun getProject(slugOrId: String): RepoResult<Project> {
+        val response: NetworkResponse<ProjectDto, ErrorResponse> = getRequest("$projectUrl/${encodeURIComponent(slugOrId)}")
 
         return response.toRepoResult(
             successMapper = { projectDto -> projectDto.toProject() },

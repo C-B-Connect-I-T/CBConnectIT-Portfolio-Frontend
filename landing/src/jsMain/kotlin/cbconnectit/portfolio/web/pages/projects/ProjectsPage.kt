@@ -10,6 +10,8 @@ import cbconnectit.portfolio.web.components.SocialBar
 import cbconnectit.portfolio.web.components.layouts.PageLayout
 import cbconnectit.portfolio.web.data.models.domain.Project
 import cbconnectit.portfolio.web.data.models.domain.Tag
+import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.navigation.ProjectTagFilter
 import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Identifiers
@@ -18,10 +20,12 @@ import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsMultiSelect
+import com.materialkobweb.components.widgets.FilledButton
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.TextAlign
+import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -46,11 +50,13 @@ import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.order
 import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.compose.ui.modifiers.textAlign
+import com.varabyte.kobweb.compose.ui.modifiers.textDecorationLine
 import com.varabyte.kobweb.compose.ui.modifiers.width
 import com.varabyte.kobweb.compose.ui.thenIf
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.core.rememberPageContext
+import com.varabyte.kobweb.navigation.UpdateHistoryMode
 import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
@@ -64,21 +70,39 @@ import org.jetbrains.compose.web.css.FlexWrap
 import org.jetbrains.compose.web.css.em
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
+import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
 
+/**
+ * The projects list, optionally filtered on tags by Canonical Slug (`/projects?tags=android,kotlin`). Two Legacy ID
+ * URLs land here too: `?projectId=<id>` goes on to the Project Page, and an id tag filter (`?tag1=<id>`) is replaced
+ * by its slug form once the tags are loaded.
+ */
 @Page("/projects")
 @Composable
 fun ProjectsPage() {
     val ctx = rememberPageContext()
-    val queryTagIds = ctx.route.params.filterKeys { it.startsWith(Identifiers.PathParams.Tag) }.values.toList()
+    val legacyProjectId = ctx.route.params[Identifiers.PathParams.ProjectId]?.takeIf { it.isNotBlank() }
 
-    val viewModel = rememberViewModel(key = ctx.route.pathQueryAndFragment) { ProjectsViewModel(queryTagIds) }
+    if (legacyProjectId != null) {
+        LaunchedEffect(legacyProjectId) {
+            ctx.router.navigateTo(Navigation.Screen.Projects.getProject(legacyProjectId), UpdateHistoryMode.REPLACE)
+        }
+        return
+    }
+
+    val viewModel = rememberViewModel(key = ctx.route.pathQueryAndFragment) {
+        ProjectsViewModel(ProjectTagFilter.fromParams(ctx.route.params))
+    }
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(Unit) {
-        viewModel.effect.collectLatest {
-//            when (it) { }
+    LaunchedEffect(viewModel) {
+        viewModel.effect.collectLatest { effect ->
+            when (effect) {
+                is ProjectsContract.Effect.ReplaceUrl ->
+                    ctx.router.navigateTo(effect.pathQueryAndFragment, UpdateHistoryMode.REPLACE)
+            }
         }
     }
 
@@ -216,7 +240,7 @@ private fun ProjectSection(leftAligned: Boolean, project: Project) {
                     attrs = Modifier
                         .fontSize(18.px)
                         .toAttrs {
-                            markdownParagraph(project.description)
+                            markdownParagraph(project.shortDescription)
                         }
                 )
 
@@ -238,6 +262,18 @@ private fun ProjectSection(leftAligned: Boolean, project: Project) {
                                 .fontSize(11.px)
                                 .borderRadius(6.px)
                         )
+                    }
+                }
+
+                A(
+                    href = Navigation.Screen.Projects.getProject(project.slug),
+                    attrs = Modifier
+                        .margin(top = 24.px)
+                        .textDecorationLine(TextDecorationLine.None)
+                        .toAttrs()
+                ) {
+                    FilledButton(onClick = {}) {
+                        Text(Res.String.ReadMore)
                     }
                 }
             }

@@ -5,15 +5,18 @@ import androidx.compose.runtime.LaunchedEffect
 import com.varabyte.kobweb.core.rememberPageContext
 import kotlinx.browser.document
 import kotlinx.browser.window
+import org.w3c.dom.Element
+import org.w3c.dom.asList
 
 private const val JSON_LD_ID = "person-website-jsonld"
+private const val PAGE_JSON_LD_CLASS = "page-jsonld"
 
 /**
  * The public origin used for canonical, `og:url` and JSON-LD URLs. `BASE_URL` is the site's own host in every
  * environment (the backend shares it), and it is baked in at export time, when `window.location` is the exporter's
  * localhost. Local development without `BASE_URL` falls back to the current origin.
  */
-private val siteOrigin: String
+val siteOrigin: String
     get() = SiteGlobals.baseUrl.ifBlank { window.location.origin }
 
 /**
@@ -40,9 +43,9 @@ fun UpdatePageSeo(title: String, seo: PageSeoConfig) {
 
         setMeta("property", "og:title", title)
         setMeta("property", "og:description", seo.description)
-        setMeta("property", "og:type", "website")
+        setMeta("property", "og:type", seo.ogType)
         setMeta("property", "og:site_name", Res.String.SiteName)
-        setMeta("property", "og:image", absoluteUrl(siteOrigin, Res.Image.mainImage))
+        setMeta("property", "og:image", seo.imageUrl ?: absoluteUrl(siteOrigin, Res.Image.mainImage))
         setMeta("property", "og:url", canonicalUrl)
         setCanonicalLink(canonicalUrl)
 
@@ -51,6 +54,7 @@ fun UpdatePageSeo(title: String, seo: PageSeoConfig) {
         setMeta("name", "twitter:description", seo.description)
 
         setPersonAndWebsiteJsonLd(if (indexablePage) personAndWebsiteJsonLd(siteOrigin).toString() else null)
+        setPageJsonLd(if (indexablePage) seo.structuredData.map { it.toString() } else emptyList())
     }
 }
 
@@ -79,6 +83,21 @@ private fun setCanonicalLink(url: String?) {
             document.createElement("link").apply {
                 setAttribute("rel", "canonical")
                 setAttribute("href", url)
+            }
+        )
+    }
+}
+
+/** Replaces the page's own JSON-LD scripts (see [PageSeoConfig.structuredData]) with [jsons]. */
+private fun setPageJsonLd(jsons: List<String>) {
+    document.head?.querySelectorAll("script.$PAGE_JSON_LD_CLASS")?.asList()?.forEach { (it as? Element)?.remove() }
+
+    jsons.forEach { json ->
+        document.head?.appendChild(
+            document.createElement("script").apply {
+                className = PAGE_JSON_LD_CLASS
+                setAttribute("type", "application/ld+json")
+                textContent = json
             }
         )
     }

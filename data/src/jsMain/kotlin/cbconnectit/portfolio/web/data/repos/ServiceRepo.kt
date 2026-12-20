@@ -6,6 +6,7 @@ import cbconnectit.portfolio.web.data.extensions.buildFormData
 import cbconnectit.portfolio.web.data.extensions.toRepoResult
 import cbconnectit.portfolio.web.data.getRequest
 import cbconnectit.portfolio.web.data.models.NetworkResponse
+import cbconnectit.portfolio.web.data.models.RepoErrorKind
 import cbconnectit.portfolio.web.data.models.RepoResult
 import cbconnectit.portfolio.web.data.models.domain.Service
 import cbconnectit.portfolio.web.data.models.domain.ServiceAdmin
@@ -18,6 +19,7 @@ import cbconnectit.portfolio.web.data.models.dto.responses.ServiceAdminDto
 import cbconnectit.portfolio.web.data.models.dto.responses.ServiceDto
 import cbconnectit.portfolio.web.data.postRequest
 import cbconnectit.portfolio.web.data.putRequest
+import com.varabyte.kobweb.browser.uri.encodeURIComponent
 import org.w3c.files.File
 
 object ServiceRepo {
@@ -34,8 +36,9 @@ object ServiceRepo {
         )
     }
 
-    suspend fun getServiceById(id: String): RepoResult<Service> {
-        val url = "$serviceUrl/$id"
+    /** Reads one service by its Canonical Slug or its id (the backend accepts either); an unknown one is [RepoErrorKind.NOT_FOUND]. */
+    suspend fun getService(slugOrId: String): RepoResult<Service> {
+        val url = "$serviceUrl/${encodeURIComponent(slugOrId)}"
         val response: NetworkResponse<ServiceDto, ErrorResponse> = getRequest(url)
 
         return response.toRepoResult(

@@ -66,7 +66,7 @@ fun MainServiceCard(service: Service) {
         }
 
         A(
-            href = Navigation.Screen.Services.getService(service.id),
+            href = Navigation.Screen.Services.getService(service.slug),
             attrs = Modifier
                 .textDecorationLine(TextDecorationLine.None)
                 .toAttrs()

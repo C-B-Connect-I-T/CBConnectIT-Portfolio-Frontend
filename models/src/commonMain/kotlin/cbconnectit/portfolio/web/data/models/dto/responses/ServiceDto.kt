@@ -10,6 +10,8 @@ data class ServiceDto(
     @SerialName("banner_image")
     val bannerImage: MediaFileDto? = null,
     val title: String,
+    /** The Canonical Slug; absent only from a backend older than Backend #66. */
+    val slug: String = "",
     @SerialName("short_description")
     val shortDescription: String? = null,
     val description: String,
