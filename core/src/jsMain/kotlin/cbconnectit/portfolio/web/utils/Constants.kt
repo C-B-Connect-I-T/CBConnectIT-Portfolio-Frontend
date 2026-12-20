@@ -17,7 +17,25 @@ object Res {
 
     object String {
         const val Home = "Home"
-        const val DocumentTitle = "{0} | C.B. Connect I.T"
+        const val SiteName = "C.B. Connect I.T."
+        const val DocumentTitle = "{0} | C.B. Connect I.T."
+        const val SiteDescription =
+            "C.B. Connect I.T. is the freelance business of Christiano Bolla, an Android and mobile developer building native apps, web apps and backends."
+
+        // SEO: browser titles (50 to 60 characters with the " | C.B. Connect I.T." suffix) and unique meta descriptions
+        const val HomeSeoTitle = "Freelance Android & Mobile Developer"
+        const val HomeSeoDescription =
+            "Christiano Bolla (C.B. Connect I.T.) is a freelance Android and mobile developer who turns ideas into polished apps, websites and backends."
+        const val ProjectsSeoTitle = "Portfolio: Android and Web Projects"
+        const val ProjectsSeoDescription =
+            "Projects by Christiano Bolla: Android apps, mobile games, websites and backends, with the technologies used for each one. Filter them by category."
+        const val ServicesSeoTitle = "Mobile, Web & Backend Services"
+        const val ServicesSeoDescription =
+            "Freelance services by C.B. Connect I.T.: Android and mobile app development, web development, backend development and tutoring."
+        const val ServiceSeoDescription = "{0}: a freelance service by Christiano Bolla of C.B. Connect I.T."
+        const val NotFoundSeoDescription = "This page does not exist on C.B. Connect I.T."
+        const val AdminSeoDescription = "Back office of C.B. Connect I.T."
+        const val AdminTitle = "Admin"
         const val Projects = "Projects"
         const val PickCategory = "Pick a category"
         const val FilterCategories = "Categories: {0}"

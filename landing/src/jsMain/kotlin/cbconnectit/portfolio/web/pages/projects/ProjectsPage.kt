@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import cbconnectit.portfolio.web.components.H1Heading
 import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.SocialBar
 import cbconnectit.portfolio.web.components.layouts.PageLayout
@@ -12,6 +13,7 @@ import cbconnectit.portfolio.web.data.models.domain.Tag
 import cbconnectit.portfolio.web.styles.Typography
 import cbconnectit.portfolio.web.utils.Constants
 import cbconnectit.portfolio.web.utils.Identifiers
+import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
@@ -39,6 +41,7 @@ import com.varabyte.kobweb.compose.ui.modifiers.fontSize
 import com.varabyte.kobweb.compose.ui.modifiers.fontWeight
 import com.varabyte.kobweb.compose.ui.modifiers.gap
 import com.varabyte.kobweb.compose.ui.modifiers.height
+import com.varabyte.kobweb.compose.ui.modifiers.margin
 import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.order
 import com.varabyte.kobweb.compose.ui.modifiers.padding
@@ -58,9 +61,9 @@ import org.jetbrains.compose.web.css.AlignItems
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexDirection
 import org.jetbrains.compose.web.css.FlexWrap
+import org.jetbrains.compose.web.css.em
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
 
@@ -88,7 +91,9 @@ private fun ProjectsPageContent(
     sendIntent: (ProjectsContract.Intent) -> Unit
 ) {
     PageLayout(
-        title = Res.String.Projects,
+        title = Res.String.ProjectsSeoTitle,
+        // The canonical is the route path without the tag query: a filtered list is the same page
+        seo = PageSeoConfig(description = Res.String.ProjectsSeoDescription),
         showMenuItems = false,
     ) {
         Column(
@@ -146,13 +151,16 @@ private fun TitleAndDropDown(
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(8.px)
     ) {
-        H1(
-            attrs = Modifier
+        H1Heading(
+            text = Res.String.Projects,
+            typography = Typography.HeadlineLarge,
+            modifier = Modifier
                 .fillMaxWidth()
-                .toAttrs()
-        ) {
-            Text(Res.String.Projects)
-        }
+                // Keeps the spacing of the raw <h1> this replaced (H1Heading drops the browser's default margins)
+                .margin(topBottom = 0.67.em)
+                .fontSize(32.px)
+                .fontWeight(FontWeight.Bold)
+        )
 
         DsMultiSelect(
             modifier = Modifier.fillMaxWidth(if (breakpoint > Breakpoint.SM) 60.percent else 100.percent),

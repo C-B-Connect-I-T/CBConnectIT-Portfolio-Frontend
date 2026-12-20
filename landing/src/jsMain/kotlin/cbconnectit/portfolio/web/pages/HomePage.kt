@@ -13,6 +13,7 @@ import cbconnectit.portfolio.web.pages.sections.MainSection
 import cbconnectit.portfolio.web.pages.sections.PortfolioSection
 import cbconnectit.portfolio.web.pages.sections.ServiceSection
 import cbconnectit.portfolio.web.pages.sections.TestimonialSection
+import cbconnectit.portfolio.web.utils.PageSeoConfig
 import cbconnectit.portfolio.web.utils.Res
 import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -60,7 +61,8 @@ private fun HomePageContent(
 
     PageLayout(
         modifier = Modifier.fillMaxSize(),
-        title = Res.String.Home,
+        title = Res.String.HomeSeoTitle,
+        seo = PageSeoConfig(description = Res.String.HomeSeoDescription),
     ) {
         Column(
             Modifier.fillMaxSize()
