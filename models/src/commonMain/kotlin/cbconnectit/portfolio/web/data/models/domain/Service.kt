@@ -7,6 +7,8 @@ data class Service(
     val image: MediaFile?,
     val bannerImage: MediaFile?,
     val title: String,
+    /** The Canonical Slug, or the id when the backend sent none, so a URL can always be built from it. */
+    val slug: String,
     val shortDescription: String? = null,
     val description: String,
     val bannerDescription: String? = null,
@@ -22,6 +24,7 @@ fun ServiceDto.toService(): Service = Service(
     image?.toMediaFile(),
     bannerImage?.toMediaFile(),
     title,
+    slug.ifBlank { id },
     shortDescription,
     description,
     bannerDescription,

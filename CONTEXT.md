@@ -63,3 +63,20 @@ _Avoid_: Heading size, title size
 **Typography Token**:
 A Material 3 type-scale style (`Typography.HeadlineLarge`, `Typography.TitleMedium`, ...) fixing font size, line-height and weight, independent of any Heading Level. Passed to an `HxHeading`'s `typography` parameter.
 _Avoid_: Title style, font preset
+
+**Canonical Slug**:
+The stable, human-readable identifier of a Project, Service or Tag in public URLs (its `slug`). The backend generates it once from the title and never changes it, not even on a rename (Backend ADR-0003); the frontend builds the URLs from it (ADR-0005).
+_Avoid_: permalink, URL key, pretty id
+
+**Project Page / Service Page**:
+The public page of one Project (`/projects/{slug}`) or one top-level Service (`/services/{slug}`), addressed by its Canonical Slug. Crawlers get the backend's Crawler Page for the same URL.
+_Avoid_: detail screen, project dialog, service detail route
+
+**Slug-First Link Emission**:
+The rule that every link the site writes to a Project, Service or tag filter uses the Canonical Slug, even though ids are still read.
+_Avoid_: mixed link generation, id links
+
+**Legacy ID URL**:
+An old public URL that names a Project, Service or Tag by id (`/projects/?projectId=`, `/services/service/?serviceId=`, `/projects/?tag1=<id>`). It still opens the right page, which then replaces the URL with its slug form.
+_Avoid_: old slug link, deprecated route
+

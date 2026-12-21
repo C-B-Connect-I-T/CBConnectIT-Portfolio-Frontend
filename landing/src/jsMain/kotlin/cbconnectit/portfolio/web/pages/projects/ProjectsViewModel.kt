@@ -3,6 +3,8 @@ package cbconnectit.portfolio.web.pages.projects
 import cbconnectit.portfolio.web.data.models.fold
 import cbconnectit.portfolio.web.data.repos.ProjectRepo
 import cbconnectit.portfolio.web.data.repos.TagRepo
+import cbconnectit.portfolio.web.navigation.Navigation
+import cbconnectit.portfolio.web.navigation.ProjectTagFilter
 import cbconnectit.portfolio.web.utils.MVI
 import com.materialkobweb.components.toast.ToastManager
 import com.materialkobweb.utils.ViewModel
@@ -19,11 +21,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ProjectsViewModel(
-    queryTagIds: List<String> = emptyList(),
+    private val tagFilter: ProjectTagFilter = ProjectTagFilter(emptyList(), isLegacy = false),
     private val projectRepo: ProjectRepo = ProjectRepo,
     private val tagRepo: TagRepo = TagRepo
 ) : ViewModel(), MVI<ProjectsContract.State, ProjectsContract.Intent, ProjectsContract.Effect> {
-    private val _state = MutableStateFlow(ProjectsContract.State(filterTags = queryTagIds))
+    private val _state = MutableStateFlow(ProjectsContract.State())
     override val state: StateFlow<ProjectsContract.State> = _state.asStateFlow()
 
     private val _effect = MutableSharedFlow<ProjectsContract.Effect>()
@@ -59,11 +61,18 @@ class ProjectsViewModel(
             }
         )
 
+        val filterTags = tagFilter.resolve(tags)
         updateState {
             it.copy(
                 projects = projects,
                 tags = tags,
+                filterTags = filterTags.map { tag -> tag.id },
             )
+        }
+
+        // Without tags (a failed load) nothing can be resolved, so the URL is left as it is
+        if (tags.isNotEmpty() && tagFilter.needsCanonicalUrl(tags)) {
+            emitEffect(ProjectsContract.Effect.ReplaceUrl(Navigation.Screen.Projects.getByTagQuery(filterTags)))
         }
     }
 

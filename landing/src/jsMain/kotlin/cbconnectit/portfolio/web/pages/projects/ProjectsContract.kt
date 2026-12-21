@@ -25,5 +25,8 @@ interface ProjectsContract : MVI<ProjectsContract.State, ProjectsContract.Intent
         data class UpdateFilterTags(val tagId: String) : Intent()
     }
 
-    sealed class Effect
+    sealed class Effect {
+        /** The URL's tag filter was a Legacy ID URL (or named unknown tags): show the slug form instead. */
+        data class ReplaceUrl(val pathQueryAndFragment: String) : Effect()
+    }
 }

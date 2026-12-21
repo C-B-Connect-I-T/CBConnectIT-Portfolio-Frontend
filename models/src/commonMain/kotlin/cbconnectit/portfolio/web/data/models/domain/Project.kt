@@ -7,6 +7,8 @@ data class Project(
     val bannerImage: MediaFile?,
     val image: MediaFile?,
     val title: String,
+    /** The Canonical Slug, or the id when the backend sent none, so a URL can always be built from it. */
+    val slug: String,
     val shortDescription: String,
     val description: String,
     val links: List<Link>,
@@ -20,6 +22,7 @@ fun ProjectDto.toProject() = Project(
     bannerImage?.toMediaFile(),
     image?.toMediaFile(),
     title,
+    slug.ifBlank { id },
     shortDescription,
     description,
     links.map { it.toLink() },

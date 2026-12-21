@@ -22,8 +22,8 @@ All content comes from the Ktor backend in the sibling repo `C-B-Connect-I-T/CBC
 
 - **Issues and milestones on GitHub** hold the work: see the
   [milestones](https://github.com/C-B-Connect-I-T/CBConnectIT-Portfolio-Frontend/milestones) for what is open and
-  in what order, then the issue itself. Several issues describe where the code is going (slug URLs #83, a
-  shared networking library #87); where this file and the code
+  in what order, then the issue itself. Some issues describe where the code is going (a shared networking
+  library #87); where this file and the code
   disagree, the code is what exists today and the issue is the plan.
 - [`CONTEXT.md`](CONTEXT.md): the domain glossary. Use its terms; avoid the synonyms it lists.
 - [`docs/adr/`](docs/adr/): architectural decisions. Flag it explicitly if a change contradicts one.
@@ -54,7 +54,7 @@ If an issue and the code disagree in a way that matters, ask before building.
 ```
 site/          Composition root: AppEntry.kt (theme, NetworkingConfig.init, auth check, Logger, toasts),
                Kobweb application config (build.gradle.kts globals, .kobweb/conf.yaml), static resources.
-landing/       Public pages: home (pages/sections/*), projects, services, service detail, 404,
+landing/       Public pages: home (pages/sections/*), projects, Project Page, services, Service Page, 404,
                PageLayout and public components (header, cards, contact form).
 backoffice/    /admin pages: login, dashboard, and an Index + Manage page per entity, AdminPageLayout.
 core/          Shared UI and plumbing: auth/AuthModule.kt (auth state + AuthGateway), Navigation.kt (routes +
@@ -88,8 +88,10 @@ depend on each other: `site` wires them together (ADR-0003). See `docs/architect
 3. **Wrap suspend calls in `catchWithCancellation`** (`core/utils/MVI.kt`) so `CancellationException` is
    always rethrown. Don't call suspend functions directly from a composable: use the ViewModel or
    `LaunchedEffect`.
-4. **All routes go through `core/navigation/Navigation.kt`.** Never hardcode a path. Public routes today use
-   query parameters (`/projects/?projectId=...`, `/services/service/?serviceId=...`); #83 moves them to slugs.
+4. **All routes go through `core/navigation/Navigation.kt`.** Never hardcode a path. Public links use the
+   Canonical Slug (ADR-0005): `/projects/{slug}`, `/services/{slug}`, `/projects?tags=android,kotlin`. The old id
+   URLs (`/projects/?projectId=`, `/services/service/?serviceId=`, `/projects/?tag1=<id>`) still work and are
+   replaced by their slug form.
 5. **Cookie auth, no tokens in the browser.** The backend sets HTTP-only cookies. Every request sends
    `credentials: include`, `X-Client-Type: web` and `X-Auth-Method: cookie` (`NetworkingConfig.getHeadersMap`);
    the backend ignores the `Authorization` header for trusted web origins. Auth state is
@@ -243,5 +245,6 @@ See `docs/agents/triage-labels.md`.
 ### Domain docs
 
 Single-context repo: `CONTEXT.md` at the root and `docs/adr/` (ADR-0001 two-stage deployment, ADR-0002
-pre-built exports, ADR-0003 auth state in `core`, ADR-0004 heading level decoupled from typography). See
+pre-built exports, ADR-0003 auth state in `core`, ADR-0004 heading level decoupled from typography, ADR-0005
+slug URLs for Project and Service Pages). See
 `docs/agents/domain.md`.

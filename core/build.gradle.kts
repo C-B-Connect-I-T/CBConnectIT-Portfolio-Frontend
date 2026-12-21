@@ -20,7 +20,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.compose.runtime)
-            implementation(libs.kotlinx.serialization.json)
+            // api: PageSeoConfig.structuredData exposes JsonObject to the pages
+            api(libs.kotlinx.serialization.json)
             api(project(":models"))
             api(libs.material.kobweb)
         }

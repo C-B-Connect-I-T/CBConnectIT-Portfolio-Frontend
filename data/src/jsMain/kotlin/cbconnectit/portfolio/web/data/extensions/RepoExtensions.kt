@@ -5,6 +5,8 @@ import cbconnectit.portfolio.web.data.models.RepoErrorKind
 import cbconnectit.portfolio.web.data.models.RepoResult
 import cbconnectit.portfolio.web.data.models.dto.responses.ErrorResponse
 
+private const val NOT_FOUND_STATUS_CODE = 404
+
 internal fun ErrorResponse?.getErrorMessage(defaultMessage: String): String {
     return this?.errorDescription
         ?.takeIf { it.isNotBlank() }
@@ -22,7 +24,7 @@ internal inline fun <S, T> NetworkResponse<S, ErrorResponse>.toRepoResult(
         is NetworkResponse.Success -> RepoResult.Success(successMapper(body))
         is NetworkResponse.ServerError -> RepoResult.Error(
             message = body.getErrorMessage(defaultServerErrorMessage),
-            kind = RepoErrorKind.SERVER
+            kind = if (code == NOT_FOUND_STATUS_CODE) RepoErrorKind.NOT_FOUND else RepoErrorKind.SERVER
         )
 
         is NetworkResponse.NetworkError -> RepoResult.Error(

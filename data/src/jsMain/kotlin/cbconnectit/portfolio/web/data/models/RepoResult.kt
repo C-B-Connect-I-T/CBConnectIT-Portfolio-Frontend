@@ -1,6 +1,8 @@
 package cbconnectit.portfolio.web.data.models
 
 enum class RepoErrorKind {
+    /** The server answered 404: what was asked for does not exist (for example an unknown slug). */
+    NOT_FOUND,
     SERVER,
     NETWORK,
     UNKNOWN

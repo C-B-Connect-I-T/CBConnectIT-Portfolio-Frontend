@@ -10,7 +10,7 @@ import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.maxLines
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius
-import com.materialkobweb.components.widgets.TextButton
+import com.materialkobweb.components.widgets.TextButtonLink
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.varabyte.kobweb.compose.css.Background
 import com.varabyte.kobweb.compose.css.BackgroundImage
@@ -19,7 +19,6 @@ import com.varabyte.kobweb.compose.css.BackgroundSize
 import com.varabyte.kobweb.compose.css.CSSPosition
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.UserSelect
-import com.varabyte.kobweb.compose.css.Visibility
 import com.varabyte.kobweb.compose.css.functions.linearGradient
 import com.varabyte.kobweb.compose.css.functions.url
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -53,10 +52,10 @@ import com.varabyte.kobweb.compose.ui.modifiers.scrollMargin
 import com.varabyte.kobweb.compose.ui.modifiers.setVariable
 import com.varabyte.kobweb.compose.ui.modifiers.size
 import com.varabyte.kobweb.compose.ui.modifiers.userSelect
-import com.varabyte.kobweb.compose.ui.modifiers.visibility
 import com.varabyte.kobweb.compose.ui.modifiers.width
 import com.varabyte.kobweb.silk.components.forms.ButtonSize
 import com.varabyte.kobweb.silk.components.forms.ButtonVars
+import com.varabyte.kobweb.silk.components.navigation.LinkVars
 import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.style.CssStyle
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
@@ -65,7 +64,6 @@ import com.varabyte.kobweb.silk.style.selectors.hover
 import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.breakpoint.rememberBreakpoint
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
-import kotlinx.browser.window
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexDirection
 import org.jetbrains.compose.web.css.FlexWrap
@@ -169,23 +167,24 @@ fun PortfolioSection(
                         }
                     }
 
-                    TextButton(
-                        modifier = Modifier
-                            .setVariable(ButtonVars.Color, ColorMode.current.toColorScheme.inverseOnSurface)
-                            .border(1.px, LineStyle.Solid, ColorMode.current.toColorScheme.onPrimary)
-                            .visibility(Visibility.Hidden),
-                        borderRadius = DsBorderRadius(6.px),
-                        size = ButtonSize.SM,
-                        onClick = {
-                            //TODO: add navigation!
-                            window.alert("Navigate to Project details")
+                    selectedWork?.let { project ->
+                        TextButtonLink(
+                            path = Navigation.Screen.Projects.getProject(project.slug),
+                            modifier = Modifier
+                                .setVariable(ButtonVars.Color, ColorMode.current.toColorScheme.inverseOnSurface)
+                                // A link takes its text colour from the Link vars, not from ButtonVars.Color
+                                .setVariable(LinkVars.DefaultColor, ColorMode.current.toColorScheme.inverseOnSurface)
+                                .setVariable(LinkVars.VisitedColor, ColorMode.current.toColorScheme.inverseOnSurface)
+                                .border(1.px, LineStyle.Solid, ColorMode.current.toColorScheme.onPrimary),
+                            borderRadius = DsBorderRadius(6.px),
+                            size = ButtonSize.SM,
+                        ) {
+                            Text(Res.String.ReadMore)
+
+                            Spacer(Modifier.width(8.px))
+
+                            chevronRightSvg(Modifier.minSize(18.px).maxSize(18.px).size(18.px).margin(top = 2.px))
                         }
-                    ) {
-                        Text(Res.String.ReadMore)
-
-                        Spacer(Modifier.width(8.px))
-
-                        chevronRightSvg(Modifier.minSize(18.px).maxSize(18.px).size(18.px).margin(top = 2.px))
                     }
                 }
             }

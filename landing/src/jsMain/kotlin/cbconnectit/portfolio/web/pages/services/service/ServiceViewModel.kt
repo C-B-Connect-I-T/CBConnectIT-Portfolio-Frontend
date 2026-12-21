@@ -1,5 +1,6 @@
 package cbconnectit.portfolio.web.pages.services.service
 
+import cbconnectit.portfolio.web.data.models.RepoErrorKind
 import cbconnectit.portfolio.web.data.models.fold
 import cbconnectit.portfolio.web.data.repos.ServiceRepo
 import cbconnectit.portfolio.web.utils.MVI
@@ -17,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ServiceViewModel(
-    private val serviceId: String? = null,
+    private val slugOrId: String,
     private val serviceRepo: ServiceRepo = ServiceRepo
 ) : ViewModel(), MVI<ServiceContract.State, ServiceContract.Intent, ServiceContract.Effect> {
 
@@ -38,14 +39,9 @@ class ServiceViewModel(
     }
 
     private suspend fun loadInitialData() = withContext(Dispatchers.Default) {
-        serviceId ?: run {
-            // TODO: show error when serviceId is null!!
-            return@withContext
-        }
-
         updateState { it.copy(isLoading = true) }
 
-        serviceRepo.getServiceById(serviceId).fold(
+        serviceRepo.getService(slugOrId).fold(
             onSuccess = { service ->
                 updateState {
                     it.copy(
@@ -55,8 +51,9 @@ class ServiceViewModel(
                 }
             },
             onError = { error ->
-                updateState { it.copy(isLoading = false) }
-                ToastManager.error(error.message)
+                val notFound = error.kind == RepoErrorKind.NOT_FOUND
+                updateState { it.copy(isLoading = false, notFound = notFound) }
+                if (!notFound) ToastManager.error(error.message)
             }
         )
     }

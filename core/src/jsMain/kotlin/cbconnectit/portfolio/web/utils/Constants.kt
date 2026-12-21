@@ -33,6 +33,7 @@ object Res {
         const val ServicesSeoDescription =
             "Freelance services by C.B. Connect I.T.: Android and mobile app development, web development, backend development and tutoring."
         const val ServiceSeoDescription = "{0}: a freelance service by Christiano Bolla of C.B. Connect I.T."
+        const val ProjectSeoDescription = "{0}: a project by Christiano Bolla of C.B. Connect I.T."
         const val NotFoundSeoDescription = "This page does not exist on C.B. Connect I.T."
         const val AdminSeoDescription = "Back office of C.B. Connect I.T."
         const val AdminTitle = "Admin"
@@ -42,6 +43,7 @@ object Res {
         const val All = "All"
         const val ServiceDocumentTitle = "Services"
         const val SubServicesDocumentTitle = "Services: {0}"
+        const val ProjectDocumentTitle = "Projects: {0}"
         const val NotFoundDocumentTitle = "404 - Page not found"
 
         const val LearnMore = "Learn more"
@@ -155,7 +157,19 @@ object Res {
 
 object Identifiers {
     object PathParams {
+        /** Prefix of the Legacy ID URL tag filter, `/projects/?tag1=<id>&tag2=<id>`. */
         const val Tag = "tag"
+
+        /** The tag filter by Canonical Slug, `/projects?tags=android,kotlin`. */
+        const val Tags = "tags"
+
+        /** The route parameter of the Project Page and the Service Page: a Canonical Slug, or an id from an old link. */
+        const val Slug = "slug"
+
+        /** Legacy ID URL of a project: `/projects/?projectId=<id>`. */
+        const val ProjectId = "projectId"
+
+        /** Legacy ID URL of a service: `/services/service/?serviceId=<id>`. */
         const val ServiceId = "serviceId"
     }
 
