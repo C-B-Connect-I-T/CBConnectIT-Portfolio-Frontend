@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import cbconnectit.portfolio.web.components.H1Heading
 import cbconnectit.portfolio.web.components.H2Heading
 import cbconnectit.portfolio.web.components.ServiceTypeCard
@@ -61,13 +62,18 @@ import com.varabyte.kobweb.compose.ui.modifiers.width
 import com.varabyte.kobweb.compose.ui.thenIf
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
+import com.varabyte.kobweb.core.rememberPageContext
 import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
 import com.varabyte.kobweb.silk.style.breakpoint.displayIfAtLeast
 import com.varabyte.kobweb.silk.style.breakpoint.displayUntil
 import com.varabyte.kobweb.silk.theme.breakpoint.rememberBreakpoint
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
+import kotlinx.browser.document
+import kotlinx.browser.window
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.web.css.AlignItems
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexDirection
@@ -77,6 +83,15 @@ import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
+import org.w3c.dom.HTMLImageElement
+import org.w3c.dom.asList
+import org.w3c.dom.events.Event
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+
+private val visitorInputEvents = listOf("wheel", "touchstart", "pointerdown", "keydown")
+private val MAX_IMAGE_WAIT = 10.seconds
+private val IMAGE_POLL_INTERVAL = 50.milliseconds
 
 @Page("/services")
 @Composable
@@ -91,6 +106,38 @@ fun ServicesPage() {
     }
 
     ServicesPageContent(state)
+    ScrollToLinkedSection(state.services)
+}
+
+/**
+ * Opens `/services#<slug>` at its section: the sections only exist once the services are loaded, after the browser
+ * and Kobweb looked for the anchor. Scrolls again when the images are in, because they push the sections down while
+ * they load, unless the visitor took over in the meantime.
+ */
+@Composable
+private fun ScrollToLinkedSection(services: List<Service>) {
+    val fragment = rememberPageContext().route.fragment
+    // Services that were already there on entry (a cached ViewModel) need no help
+    val servicesLoadLater = remember { services.isEmpty() }
+
+    LaunchedEffect(services) {
+        if (servicesLoadLater && services.any { it.slug == fragment }) {
+            // Not `scroll`: the browser restoring the position on a refresh is not the visitor
+            var visitorTookOver = false
+            val onInput: (Event) -> Unit = { visitorTookOver = true }
+            visitorInputEvents.forEach { window.addEventListener(it, onInput) }
+
+            try {
+                document.getElementById(fragment.orEmpty())?.scrollIntoView()
+                withTimeoutOrNull(MAX_IMAGE_WAIT) {
+                    while (document.images.asList().any { !(it as HTMLImageElement).complete }) delay(IMAGE_POLL_INTERVAL)
+                }
+                if (!visitorTookOver) document.getElementById(fragment.orEmpty())?.scrollIntoView()
+            } finally {
+                visitorInputEvents.forEach { window.removeEventListener(it, onInput) }
+            }
+        }
+    }
 }
 
 @Composable
