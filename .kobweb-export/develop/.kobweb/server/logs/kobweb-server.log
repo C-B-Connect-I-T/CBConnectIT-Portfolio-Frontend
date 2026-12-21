@@ -1,30 +1,30 @@
-2026-12-20 15:06:46.787 [DefaultDispatcher-worker-1] DEBUG io.ktor.server.Application - Java Home: /usr/lib/jvm
-2026-12-20 15:06:46.788 [DefaultDispatcher-worker-1] DEBUG io.ktor.server.Application - Class Loader: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48: [file:/home/runner/work/CBConnectIT-Portfolio-Frontend/CBConnectIT-Portfolio-Frontend/site/.kobweb/server/server.jar!/okio/]
-2026-12-20 15:06:46.802 [DefaultDispatcher-worker-1] INFO  kobweb.system - Initializing server engine for Kobweb project "Portfolio"
-2026-12-20 15:06:46.806 [DefaultDispatcher-worker-1] WARN  kobweb.system - API jar specified but does not exist! Please fix conf.yaml, updating the path (or removing the value if you aren't declaring API endpoints). Invalid path: "build/libs/cb-connect-it_portfolio.jar"
-2026-12-20 15:06:46.892 [DefaultDispatcher-worker-1] INFO  kobweb.system - CORS: No hosts registered.
-2026-12-20 15:06:46.901 [DefaultDispatcher-worker-1] INFO  io.ktor.server.Application - Application started in 0.283 seconds.
-2026-12-20 15:06:46.982 [DefaultDispatcher-worker-1] INFO  io.ktor.server.Application - Responding at http://0.0.0.0:8081
-2026-12-20 15:07:39.709 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "services"
-2026-12-20 15:07:39.711 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "services/service"
-2026-12-20 15:07:41.589 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/job-positions/manage"
-2026-12-20 15:07:41.601 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/services"
-2026-12-20 15:07:42.860 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to ""
-2026-12-20 15:07:42.915 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/job-positions"
-2026-12-20 15:07:44.180 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/services/manage"
-2026-12-20 15:07:44.475 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/settings"
-2026-12-20 15:07:45.421 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/testimonials/manage"
-2026-12-20 15:07:45.698 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/companies"
-2026-12-20 15:07:46.598 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/companies/manage"
-2026-12-20 15:07:46.909 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/login"
-2026-12-20 15:07:47.816 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/tags"
-2026-12-20 15:07:48.106 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/tags/manage"
-2026-12-20 15:07:49.010 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/experiences"
-2026-12-20 15:07:49.277 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/experiences/manage"
-2026-12-20 15:07:50.191 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/testimonials"
-2026-12-20 15:07:50.472 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/projects"
-2026-12-20 15:07:51.339 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/projects/manage"
-2026-12-20 15:07:51.654 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin"
-2026-12-20 15:07:52.577 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "projects"
-2026-12-20 15:07:55.263 [DefaultDispatcher-worker-3] INFO  io.ktor.server.Application - Kobweb server shutting down...
-2026-12-20 15:07:55.271 [DefaultDispatcher-worker-3] INFO  io.ktor.server.Application - Server finished shutting down.
+2026-12-21 11:11:49.754 [DefaultDispatcher-worker-1] DEBUG io.ktor.server.Application - Java Home: /usr/lib/jvm
+2026-12-21 11:11:49.755 [DefaultDispatcher-worker-1] DEBUG io.ktor.server.Application - Class Loader: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48: [file:/home/runner/work/CBConnectIT-Portfolio-Frontend/CBConnectIT-Portfolio-Frontend/site/.kobweb/server/server.jar!/okio/]
+2026-12-21 11:11:49.775 [DefaultDispatcher-worker-1] INFO  kobweb.system - Initializing server engine for Kobweb project "Portfolio"
+2026-12-21 11:11:49.781 [DefaultDispatcher-worker-1] WARN  kobweb.system - API jar specified but does not exist! Please fix conf.yaml, updating the path (or removing the value if you aren't declaring API endpoints). Invalid path: "build/libs/cb-connect-it_portfolio.jar"
+2026-12-21 11:11:49.909 [DefaultDispatcher-worker-1] INFO  kobweb.system - CORS: No hosts registered.
+2026-12-21 11:11:49.920 [DefaultDispatcher-worker-1] INFO  io.ktor.server.Application - Application started in 0.417 seconds.
+2026-12-21 11:11:50.078 [DefaultDispatcher-worker-1] INFO  io.ktor.server.Application - Responding at http://0.0.0.0:8081
+2026-12-21 11:13:01.917 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "services"
+2026-12-21 11:13:01.917 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to ""
+2026-12-21 11:13:04.596 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/tags"
+2026-12-21 11:13:04.608 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/experiences/manage"
+2026-12-21 11:13:06.524 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/experiences"
+2026-12-21 11:13:06.625 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/companies"
+2026-12-21 11:13:08.369 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/companies/manage"
+2026-12-21 11:13:08.435 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "services/service"
+2026-12-21 11:13:10.227 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/tags/manage"
+2026-12-21 11:13:10.701 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "projects"
+2026-12-21 11:13:12.023 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/services/manage"
+2026-12-21 11:13:12.851 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/services"
+2026-12-21 11:13:13.809 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/testimonials"
+2026-12-21 11:13:14.666 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/testimonials/manage"
+2026-12-21 11:13:15.556 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/projects/manage"
+2026-12-21 11:13:16.390 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/projects"
+2026-12-21 11:13:17.295 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/job-positions/manage"
+2026-12-21 11:13:18.177 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin"
+2026-12-21 11:13:19.028 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/settings"
+2026-12-21 11:13:19.914 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/login"
+2026-12-21 11:13:20.787 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/job-positions"
+2026-12-21 11:13:23.903 [DefaultDispatcher-worker-3] INFO  io.ktor.server.Application - Kobweb server shutting down...
+2026-12-21 11:13:23.911 [DefaultDispatcher-worker-3] INFO  io.ktor.server.Application - Server finished shutting down.
