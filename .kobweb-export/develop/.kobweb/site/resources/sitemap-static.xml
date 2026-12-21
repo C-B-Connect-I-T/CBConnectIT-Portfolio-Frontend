@@ -21,10 +21,10 @@
 
     <!-- Mobile games (static pages in public/) -->
     <url>
-        <loc>https://cb-connect-it.com/tangled-tails/</loc>
+        <loc>https://cb-connect-it.com/tangled-tails/index.html</loc>
     </url>
     <url>
-        <loc>https://cb-connect-it.com/unearthed/</loc>
+        <loc>https://cb-connect-it.com/unearthed/index.html</loc>
     </url>
 
 </urlset>
