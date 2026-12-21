@@ -12,3 +12,9 @@ server:
       siteRoot: ".kobweb/site"
 
   port: 8081
+
+  # Kobweb does not serve a folder's index.html, so send the game pages' folder URLs there. The Play Store links to
+  # the /index.html URLs, which are served directly.
+  redirects:
+    - from: "/(tangled-tails|unearthed)/?"
+      to: "/$1/index.html"
