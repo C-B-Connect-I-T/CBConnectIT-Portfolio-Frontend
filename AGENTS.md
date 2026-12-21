@@ -14,6 +14,8 @@ The website of **C.B. Connect I.T.** (Christiano Bolla's freelance business), li
   services, tags, companies, job positions, experiences, testimonials), behind a login.
 - **Static pages** in `site/src/jsMain/resources/public/`: store and privacy pages for the mobile games
   (`/tangled-tails/`, `/unearthed/`) and `app-ads.txt` for AdMob. They are plain HTML, not Kobweb pages.
+  Kobweb only serves them at `/<game>/index.html` (the Play Store links there); the folder URLs work through
+  `server.redirects` in `site/.kobweb/conf.yaml`, so add a new game there too.
 
 All content comes from the Ktor backend in the sibling repo `C-B-Connect-I-T/CBConnectIT-Portfolio-Backend`
 (`../Portfolio-Backend` locally).
