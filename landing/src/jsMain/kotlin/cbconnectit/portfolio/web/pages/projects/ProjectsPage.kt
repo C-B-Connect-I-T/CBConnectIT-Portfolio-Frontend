@@ -20,12 +20,11 @@ import cbconnectit.portfolio.web.utils.Res
 import cbconnectit.portfolio.web.utils.markdownParagraph
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsMultiSelect
-import com.materialkobweb.components.widgets.FilledButton
+import com.materialkobweb.components.widgets.FilledButtonLink
 import cbconnectit.portfolio.web.styles.toColorScheme
 import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.TextAlign
-import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -50,7 +49,6 @@ import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.order
 import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.compose.ui.modifiers.textAlign
-import com.varabyte.kobweb.compose.ui.modifiers.textDecorationLine
 import com.varabyte.kobweb.compose.ui.modifiers.width
 import com.varabyte.kobweb.compose.ui.thenIf
 import com.varabyte.kobweb.compose.ui.toAttrs
@@ -70,7 +68,6 @@ import org.jetbrains.compose.web.css.FlexWrap
 import org.jetbrains.compose.web.css.em
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
 
@@ -265,16 +262,11 @@ private fun ProjectSection(leftAligned: Boolean, project: Project) {
                     }
                 }
 
-                A(
-                    href = Navigation.Screen.Projects.getProject(project.slug),
-                    attrs = Modifier
-                        .margin(top = 24.px)
-                        .textDecorationLine(TextDecorationLine.None)
-                        .toAttrs()
+                FilledButtonLink(
+                    path = Navigation.Screen.Projects.getProject(project.slug),
+                    modifier = Modifier.margin(top = 24.px)
                 ) {
-                    FilledButton(onClick = {}) {
-                        Text(Res.String.ReadMore)
-                    }
+                    Text(Res.String.ReadMore)
                 }
             }
         }
