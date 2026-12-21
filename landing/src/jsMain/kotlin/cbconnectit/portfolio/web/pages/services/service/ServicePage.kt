@@ -21,11 +21,10 @@ import cbconnectit.portfolio.web.utils.format
 import cbconnectit.portfolio.web.utils.markdownParagraph
 import cbconnectit.portfolio.web.utils.serviceJsonLd
 import cbconnectit.portfolio.web.utils.siteOrigin
-import com.materialkobweb.components.widgets.FilledButton
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.components.widgets.FilledButtonLink
 import com.materialkobweb.utils.rememberViewModel
 import com.varabyte.kobweb.compose.css.FontWeight
-import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -46,7 +45,6 @@ import com.varabyte.kobweb.compose.ui.modifiers.maxWidth
 import com.varabyte.kobweb.compose.ui.modifiers.order
 import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.compose.ui.modifiers.scrollMargin
-import com.varabyte.kobweb.compose.ui.modifiers.textDecorationLine
 import com.varabyte.kobweb.compose.ui.modifiers.width
 import com.varabyte.kobweb.compose.ui.thenIf
 import com.varabyte.kobweb.compose.ui.toAttrs
@@ -62,7 +60,6 @@ import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexDirection
 import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
 
@@ -229,17 +226,9 @@ fun SubServices(subService: Service, leftAligned: Boolean) {
                         }
                 )
 
-                A(
-                    // Keeping it like this for the possible support of multiple tags per sub-service
-                    href = Navigation.Screen.Projects.getByTagQuery(listOfNotNull(subService.tag)),
-                    attrs = Modifier
-                        .fillMaxSize()
-                        .textDecorationLine(TextDecorationLine.None)
-                        .toAttrs()
-                ) {
-                    FilledButton(onClick = {}) {
-                        Text(Res.String.LearnMore)
-                    }
+                // Keeping it like this for the possible support of multiple tags per sub-service
+                FilledButtonLink(path = Navigation.Screen.Projects.getByTagQuery(listOfNotNull(subService.tag))) {
+                    Text(Res.String.LearnMore)
                 }
             }
         }

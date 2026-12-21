@@ -15,11 +15,10 @@ import cbconnectit.portfolio.web.utils.ObserveViewportEntered
 import cbconnectit.portfolio.web.utils.Res
 import com.materialkobweb.components.Spacer
 import com.materialkobweb.components.widgets.DsBorderRadius
-import com.materialkobweb.components.widgets.TextButton
 import cbconnectit.portfolio.web.styles.toColorScheme
+import com.materialkobweb.components.widgets.TextButtonLink
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.TextAlign
-import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.css.Transition
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
@@ -37,18 +36,16 @@ import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.compose.ui.modifiers.setVariable
 import com.varabyte.kobweb.compose.ui.modifiers.size
 import com.varabyte.kobweb.compose.ui.modifiers.textAlign
-import com.varabyte.kobweb.compose.ui.modifiers.textDecorationLine
 import com.varabyte.kobweb.compose.ui.modifiers.transition
 import com.varabyte.kobweb.compose.ui.modifiers.width
-import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.silk.components.forms.ButtonSize
 import com.varabyte.kobweb.silk.components.forms.ButtonVars
+import com.varabyte.kobweb.silk.components.navigation.LinkVars
 import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.web.css.ms
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Text
 
 // TODO: Not sure about the animation on scroll, maybe a simple fade in would be better??
@@ -130,26 +127,23 @@ fun SectionTitle(
             )
         }
 
-        if (showSeeAllButton) {
-            A(
-                href = href,
-                attrs = Modifier
-                    .textDecorationLine(TextDecorationLine.None)
-                    .toAttrs()
+        // A "See all" button needs somewhere to go
+        if (showSeeAllButton && href != null) {
+            TextButtonLink(
+                path = href,
+                modifier = Modifier
+                    .setVariable(ButtonVars.Color, ColorMode.current.toColorScheme.primary)
+                    // A link takes its text colour from the Link vars, not from ButtonVars.Color
+                    .setVariable(LinkVars.DefaultColor, ColorMode.current.toColorScheme.primary)
+                    .setVariable(LinkVars.VisitedColor, ColorMode.current.toColorScheme.primary),
+                borderRadius = DsBorderRadius(6.px),
+                size = ButtonSize.SM,
             ) {
-                TextButton(
-                    modifier = Modifier
-                        .setVariable(ButtonVars.Color, ColorMode.current.toColorScheme.primary),
-                    borderRadius = DsBorderRadius(6.px),
-                    size = ButtonSize.SM,
-                    onClick = { }
-                ) {
-                    Text(Res.String.SeeAll)
+                Text(Res.String.SeeAll)
 
-                    Spacer(Modifier.width(8.px))
+                Spacer(Modifier.width(8.px))
 
-                    chevronRightSvg(Modifier.size(18.px).margin(top = 2.px))
-                }
+                chevronRightSvg(Modifier.size(18.px).margin(top = 2.px))
             }
         }
     }
