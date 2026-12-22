@@ -1,76 +1,30 @@
-2026-12-12 11:16:35.656 [main] DEBUG io.ktor.server.Application - Java Home: /usr/lib/jvm
-2026-12-12 11:16:35.657 [main] DEBUG io.ktor.server.Application - Class Loader: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48: [file:/home/runner/work/CBConnectIT-Portfolio-Frontend/CBConnectIT-Portfolio-Frontend/site/.kobweb/server/server.jar!/okio]
-2026-12-12 11:16:35.682 [main] DEBUG io.ktor.server.Application - Failed to load module 'com.varabyte.kobweb.server.ApplicationKt$main$engine$1.invoke' by classpath reference, falling back to currently loaded value
-io.ktor.server.engine.internal.ReloadingException: Module function cannot be found for the fully qualified name 'com.varabyte.kobweb.server.ApplicationKt$main$engine$1.invoke'
-	at io.ktor.server.engine.internal.CallableUtilsKt.executeModuleFunction(CallableUtils.kt:68)
-	at io.ktor.server.engine.EmbeddedServer$launchModuleByName$2.invokeSuspend(EmbeddedServerJvm.kt:443)
-	at io.ktor.server.engine.EmbeddedServer$launchModuleByName$2.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.engine.EmbeddedServer$launchModuleByName$2.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.engine.EmbeddedServer.avoidingDoubleStartupFor(EmbeddedServerJvm.kt:469)
-	at io.ktor.server.engine.EmbeddedServer.launchModuleByName(EmbeddedServerJvm.kt:442)
-	at io.ktor.server.engine.EmbeddedServer.access$launchModuleByName(EmbeddedServerJvm.kt:33)
-	at io.ktor.server.engine.EmbeddedServer$toDynamicModuleOrNull$1.invokeSuspend(EmbeddedServerJvm.kt:425)
-	at io.ktor.server.engine.EmbeddedServer$toDynamicModuleOrNull$1.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.engine.EmbeddedServer$toDynamicModuleOrNull$1.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.application.ApplicationModules_jvmKt$LoadSequentially$1.loadModules(ApplicationModules.jvm.kt:75)
-	at io.ktor.server.engine.EmbeddedServer$instantiateAndConfigureApplication$1$1.invokeSuspend(EmbeddedServerJvm.kt:385)
-	at io.ktor.server.engine.EmbeddedServer$instantiateAndConfigureApplication$1$1.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.engine.EmbeddedServer$instantiateAndConfigureApplication$1$1.invoke(EmbeddedServerJvm.kt)
-	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndspatched(Undispatched.kt:66)
-	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturnIgnoreTimeout(Undispatched.kt:50)
-	at kotlinx.coroutines.TimeoutKt.setupTimeout(Timeout.kt:149)
-	at kotlinx.coroutines.TimeoutKt.withTimeout(Timeout.kt:44)
-	at kotlinx.coroutines.TimeoutKt.withTimeout-KLykuaI(Timeout.kt:72)
-	at io.ktor.server.engine.EmbeddedServer$instantiateAndConfigureApplication$1.invokeSuspend(EmbeddedServerJvm.kt:384)
-	at io.ktor.server.engine.EmbeddedServer$instantiateAndConfigureApplication$1.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.engine.EmbeddedServer$instantiateAndConfigureApplication$1.invoke(EmbeddedServerJvm.kt)
-	at io.ktor.server.engine.EmbeddedServer$avoidingDoubleStartup$1.invokeSuspend(EmbeddedServerJvm.kt:450)
-	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
-	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
-	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
-	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:94)
-	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:70)
-	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
-	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
-	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
-	at io.ktor.server.engine.EmbeddedServer.avoidingDoubleStartup(EmbeddedServerJvm.kt:449)
-	at io.ktor.server.engine.EmbeddedServer.instantiateAndConfigureApplication(EmbeddedServerJvm.kt:383)
-	at io.ktor.server.engine.EmbeddedServer.createApplication(EmbeddedServerJvm.kt:169)
-	at io.ktor.server.engine.EmbeddedServer.start(EmbeddedServerJvm.kt:314)
-	at io.ktor.server.engine.EmbeddedServer.start$default(EmbeddedServerJvm.kt:309)
-	at com.varabyte.kobweb.server.ApplicationKt.main(Application.kt:138)
-	at com.varabyte.kobweb.server.ApplicationKt$main$6.invoke(Application.kt)
-	at com.varabyte.kobweb.server.ApplicationKt$main$6.invoke(Application.kt)
-	at kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$1.invokeSuspend(IntrinsicsJvm.kt:270)
-	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
-	at kotlin.coroutines.ContinuationKt.startCoroutine(Continuation.kt:115)
-	at kotlin.coroutines.jvm.internal.RunSuspendKt.runSuspend(RunSuspend.kt:19)
-	at com.varabyte.kobweb.server.ApplicationKt.main(Application.kt)
-2026-12-12 11:16:35.683 [main] INFO  io.ktor.server.Application - Initializing server engine for Kobweb project "Portfolio"
-2026-12-12 11:16:35.685 [main] WARN  io.ktor.server.Application - API jar specified but does not exist! Please fix conf.yaml, updating the path (or removing the value if you aren't declaring API endpoints). Invalid path: "build/libs/cb-connect-it_portfolio.jar"
-2026-12-12 11:16:35.741 [main] INFO  io.ktor.server.Application - CORS: No hosts registered.
-2026-12-12 11:16:35.760 [main] INFO  io.ktor.server.Application - Application started in 0.246 seconds.
-2026-12-12 11:16:35.853 [main] INFO  io.ktor.server.Application - Responding at http://0.0.0.0:8081
-2026-12-12 11:17:22.330 [eventLoopGroupProxy-4-1] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/"
-2026-12-12 11:17:23.919 [eventLoopGroupProxy-4-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/services"
-2026-12-12 11:17:25.217 [eventLoopGroupProxy-4-2] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/services/service"
-2026-12-12 11:17:26.444 [eventLoopGroupProxy-4-3] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/projects"
-2026-12-12 11:17:27.705 [eventLoopGroupProxy-4-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/tags/manage"
-2026-12-12 11:17:28.713 [eventLoopGroupProxy-4-1] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/tags"
-2026-12-12 11:17:29.712 [eventLoopGroupProxy-4-2] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/experiences/manage"
-2026-12-12 11:17:30.709 [eventLoopGroupProxy-4-3] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/experiences"
-2026-12-12 11:17:31.710 [eventLoopGroupProxy-4-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/companies"
-2026-12-12 11:17:32.699 [eventLoopGroupProxy-4-1] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/companies/manage"
-2026-12-12 11:17:33.679 [eventLoopGroupProxy-4-2] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/services/manage"
-2026-12-12 11:17:34.670 [DefaultDispatcher-worker-5] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/services"
-2026-12-12 11:17:35.664 [eventLoopGroupProxy-4-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/testimonials/manage"
-2026-12-12 11:17:36.653 [eventLoopGroupProxy-4-1] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/testimonials"
-2026-12-12 11:17:37.649 [eventLoopGroupProxy-4-2] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/projects"
-2026-12-12 11:17:38.632 [DefaultDispatcher-worker-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/projects/manage"
-2026-12-12 11:17:39.604 [eventLoopGroupProxy-4-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/job-positions/manage"
-2026-12-12 11:17:40.574 [eventLoopGroupProxy-4-1] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/job-positions"
-2026-12-12 11:17:41.570 [eventLoopGroupProxy-4-2] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin"
-2026-12-12 11:17:42.538 [eventLoopGroupProxy-4-3] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/settings"
-2026-12-12 11:17:43.522 [eventLoopGroupProxy-4-4] DEBUG io.ktor.server.Application - Served fallback index.html file in response to "/admin/login"
-2026-12-12 11:17:45.853 [kotlinx.coroutines.DefaultExecutor] INFO  io.ktor.server.Application - Kobweb server shutting down...
-2026-12-12 11:17:46.863 [kotlinx.coroutines.DefaultExecutor] INFO  io.ktor.server.Application - Server finished shutting down.
+2026-12-22 20:15:03.537 [DefaultDispatcher-worker-1] DEBUG io.ktor.server.Application - Java Home: /usr/lib/jvm
+2026-12-22 20:15:03.538 [DefaultDispatcher-worker-1] DEBUG io.ktor.server.Application - Class Loader: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48: [file:/home/runner/work/CBConnectIT-Portfolio-Frontend/CBConnectIT-Portfolio-Frontend/site/.kobweb/server/server.jar!/okio/]
+2026-12-22 20:15:03.555 [DefaultDispatcher-worker-1] INFO  kobweb.system - Initializing server engine for Kobweb project "Portfolio"
+2026-12-22 20:15:03.559 [DefaultDispatcher-worker-1] WARN  kobweb.system - API jar specified but does not exist! Please fix conf.yaml, updating the path (or removing the value if you aren't declaring API endpoints). Invalid path: "build/libs/cb-connect-it_portfolio.jar"
+2026-12-22 20:15:03.659 [DefaultDispatcher-worker-1] INFO  kobweb.system - CORS: No hosts registered.
+2026-12-22 20:15:03.669 [DefaultDispatcher-worker-1] INFO  io.ktor.server.Application - Application started in 0.297 seconds.
+2026-12-22 20:15:03.754 [DefaultDispatcher-worker-1] INFO  io.ktor.server.Application - Responding at http://0.0.0.0:8081
+2026-12-22 20:15:58.095 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "services/service"
+2026-12-22 20:15:58.099 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/tags/manage"
+2026-12-22 20:15:59.650 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/tags"
+2026-12-22 20:15:59.974 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to ""
+2026-12-22 20:16:01.028 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "services"
+2026-12-22 20:16:01.618 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/experiences/manage"
+2026-12-22 20:16:02.600 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/companies"
+2026-12-22 20:16:02.910 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/companies/manage"
+2026-12-22 20:16:03.933 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/services/manage"
+2026-12-22 20:16:04.244 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/services"
+2026-12-22 20:16:05.159 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/testimonials/manage"
+2026-12-22 20:16:05.516 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/testimonials"
+2026-12-22 20:16:06.418 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/projects"
+2026-12-22 20:16:06.791 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/projects/manage"
+2026-12-22 20:16:07.598 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/job-positions/manage"
+2026-12-22 20:16:07.990 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin"
+2026-12-22 20:16:08.797 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/job-positions"
+2026-12-22 20:16:09.209 [eventLoopGroupProxy-4-1] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/settings"
+2026-12-22 20:16:09.999 [eventLoopGroupProxy-4-3] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/login"
+2026-12-22 20:16:10.453 [eventLoopGroupProxy-4-4] DEBUG kobweb.system - Served fallback file "index.html" in response to "admin/experiences"
+2026-12-22 20:16:11.234 [eventLoopGroupProxy-4-2] DEBUG kobweb.system - Served fallback file "index.html" in response to "projects"
+2026-12-22 20:16:16.842 [DefaultDispatcher-worker-2] INFO  io.ktor.server.Application - Kobweb server shutting down...
+2026-12-22 20:16:16.849 [DefaultDispatcher-worker-2] INFO  io.ktor.server.Application - Server finished shutting down.
