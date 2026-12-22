@@ -1,0 +1,11 @@
+# robots.txt for C.B. Connect I.T. (https://cb-connect-it.com)
+# The same file is served on dev. and stag.; those pages carry a noindex robots meta tag instead.
+
+User-agent: *
+Allow: /
+
+# Back office: never crawl (its pages are noindex as well)
+Disallow: /admin
+
+# Sitemap index: lists sitemap-static.xml and the backend's sitemap-projects.xml and sitemap-services.xml
+Sitemap: https://cb-connect-it.com/sitemap.xml
