@@ -305,6 +305,9 @@ pipeline {
                         awk '{print \$1}' | \\
                         xargs -r docker rmi || true
                     """
+                    // Rebuilds and build steps leave images without a name. Remove the unused ones
+                    // after a week: until then Docker reuses them to build faster
+                    sh "docker image prune -f --filter until=168h || true"
                 }
             }
         }
