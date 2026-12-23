@@ -278,7 +278,7 @@ pipeline {
                         docker run -d \\
                           --name ${CONTAINER_NAME} \\
                           --network ${DOCKER_NETWORK} \\
-                          -p ${EXPOSED_PORT}:8081 \\
+                          -p 127.0.0.1:${EXPOSED_PORT}:8081 \\
                           --restart unless-stopped \\
                           --memory="512m" \\
                           --memory-reservation="256m" \\
@@ -343,7 +343,7 @@ pipeline {
                                 docker run -d \\
                                   --name ${CONTAINER_NAME} \\
                                   --network ${DOCKER_NETWORK} \\
-                                  -p ${EXPOSED_PORT}:8081 \\
+                                  -p 127.0.0.1:${EXPOSED_PORT}:8081 \\
                                   --restart unless-stopped \\
                                   --memory="512m" \\
                                   --memory-reservation="256m" \\
