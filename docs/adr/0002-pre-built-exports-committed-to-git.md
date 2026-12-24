@@ -25,7 +25,7 @@ The critical directory structure that must be preserved inside each environment 
     └── BUILD_INFO.txt      ← metadata: date, commit, env, triggered-by
 ```
 
-Jenkins triggers deployment only when `.kobweb-export/**` files change. The `pull-request.yml` workflow skips lint and build jobs when the PR only modifies these directories.
+Jenkins deploys develop only when its export (or how it is deployed) differs from what is running; staging and production deploy on a tag. The `pull-request.yml` workflow skips lint and build jobs when the PR only modifies these directories.
 
 ## Consequences
 

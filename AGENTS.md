@@ -171,6 +171,11 @@ and runs it. Never build in Docker or Jenkins, and never edit `.kobweb-export/` 
 
 The backend runs on the same host names, so `BASE_URL` equals the site URL per environment.
 
+- **What Jenkins deploys:** a push to `main` deploys develop only when the develop export, the `Dockerfile` or
+  `ci/deploy.sh` differs from what the running container was made from (its `source-id` label). A tag always deploys.
+- **Check and roll back:** `ci/deploy.sh` keeps the previous container, stopped, until the new one serves the home
+  page and its script. If it doesn't, the previous version is started again and the build fails.
+
 ## Gotchas
 
 - `@Page` paths are set by the annotation, not the file location; the home page is `@Page("/index")`.
