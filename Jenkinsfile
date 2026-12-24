@@ -1,5 +1,16 @@
+// Runs in a Multibranch Pipeline job: Jenkins finds the branches and tags on GitHub, checks out the
+// code, and says which one it is building. GitHub Actions has already built the site: this only puts the
+// export from .kobweb-export/ in a small Docker image and runs it.
 pipeline {
     agent any
+
+    options {
+        // Two builds at once would fight over the same container, and are heavy for the server
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timeout(time: 20, unit: 'MINUTES')
+        timestamps()
+    }
 
     environment {
         PROJECT_NAME = "portfolio-frontend"
@@ -7,302 +18,101 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
-        stage('Check if Build is Needed') {
+        stage('Determine Environment') {
             steps {
                 script {
-                    // Get the list of changed files in the last commit
-                    def changedFiles = sh(
-                        script: "git diff --name-only HEAD~1 HEAD || echo ''",
-                        returnStdout: true
-                    ).trim()
+                    def environment
+                    def version
 
-                    echo "Changed files in last commit:"
-                    echo changedFiles
-
-                    if (changedFiles) {
-                        def files = changedFiles.split('\n')
-                        def exportChanges = files.findAll { file ->
-                            // Only look for changes in .kobweb-export directories
-                            file.startsWith('.kobweb-export/')
-                        }
-
-                        if (exportChanges.isEmpty()) {
-                            echo "=========================================="
-                            echo "Skipping build: No .kobweb-export files"
-                            echo "were changed. This pipeline only runs when"
-                            echo "pre-built exports are updated."
-                            echo "=========================================="
-                            currentBuild.result = 'SUCCESS'
-                            currentBuild.description = 'Skipped: No export changes'
-                            env.SKIP_BUILD = 'true'
-                            return
+                    if (env.TAG_NAME) {
+                        if (env.TAG_NAME ==~ /^staging-v\d+\.\d+\.\d+$/) {
+                            environment = 'staging'
+                            version = env.TAG_NAME.replaceFirst(/^staging-v/, '')
+                        } else if (env.TAG_NAME ==~ /^v\d+\.\d+\.\d+$/) {
+                            environment = 'production'
+                            version = env.TAG_NAME.replaceFirst(/^v/, '')
                         } else {
-                            echo "Found ${exportChanges.size()} export file(s) changed"
-                            echo "Proceeding with deployment..."
-                            exportChanges.each { file -> echo "  - ${file}" }
+                            error("Unknown tag format: ${env.TAG_NAME}. Use a tag such as staging-v1.0.0 or v1.0.0")
                         }
+                    } else if (env.BRANCH_NAME == 'main') {
+                        environment = 'develop'
+                        version = 'latest'
                     } else {
-                        echo "No files changed, skipping build"
-                        currentBuild.result = 'SUCCESS'
-                        currentBuild.description = 'Skipped: No changes'
-                        env.SKIP_BUILD = 'true'
+                        // The stages below only run when ENVIRONMENT is set
+                        echo "Nothing to deploy for ${env.BRANCH_NAME}"
                         return
                     }
 
-                    env.SKIP_BUILD = 'false'
-                }
-            }
-        }
+                    env.CONTAINER_NAME = "${PROJECT_NAME}-${environment}"
 
-        stage('Determine Environment') {
-            when {
-                expression { env.SKIP_BUILD != 'true' }
-            }
-            steps {
-                script {
-                    // Check for tags first (staging/production require tags)
-                    def tag = sh(script: "git describe --exact-match --tags HEAD || echo ''", returnStdout: true).trim()
+                    // A fingerprint of everything the container is made from. Comparing it with the running
+                    // container, and not with the previous commit, also works when several commits arrive at once
+                    env.SOURCE_ID = sh(
+                        script: "git rev-parse HEAD:.kobweb-export/${environment} HEAD:Dockerfile HEAD:ci/deploy.sh | git hash-object --stdin",
+                        returnStdout: true
+                    ).trim()
+                    def running = sh(
+                        script: '''docker inspect -f '{{if .State.Running}}{{index .Config.Labels "source-id"}}{{end}}' "$CONTAINER_NAME" 2>/dev/null || true''',
+                        returnStdout: true
+                    ).trim()
 
-                    def environment = null
-                    def version = 'latest'
-
-                    if (tag) {
-                        echo "Tag found: ${tag}"
-                        // Staging/Production ONLY deploy on tags
-                        if (tag ==~ /^staging-v\d+\.\d+\.\d+$/) {
-                            environment = 'staging'
-                            version = tag.replaceFirst(/^staging-v/, '')
-                            echo "Deploying STAGING from tag: ${tag}"
-                        } else if (tag ==~ /^v\d+\.\d+\.\d+$/) {
-                            environment = 'production'
-                            version = tag.replaceFirst(/^v/, '')
-                            echo "Deploying PRODUCTION from tag: ${tag}"
-                        } else {
-                            echo "Unknown tag format: ${tag}"
-                            echo "Expected: 'staging-v*.*..*' or 'v*.*.*'"
-                            currentBuild.result = 'SUCCESS'
-                            currentBuild.description = 'Skipped: Invalid tag format'
-                            env.SKIP_BUILD = 'true'
-                            return
-                        }
-                    } else {
-                        // No tag - check if develop export changed
-                        def changedFiles = sh(
-                            script: "git diff --name-only HEAD~1 HEAD",
-                            returnStdout: true
-                        ).trim()
-
-                        if (changedFiles.contains('.kobweb-export/develop/')) {
-                            environment = 'develop'
-                            version = 'latest'
-                            echo "Deploying DEVELOP from export changes"
-                        } else {
-                            echo "=========================================="
-                            echo "Skipping build: No tag found and develop export was not changed."
-                            echo ""
-                            echo "To deploy:"
-                            echo "  - DEVELOP: Push changes to .kobweb-export/develop/"
-                            echo "  - STAGING: Create tag 'staging-v*.*..*'"
-                            echo "  - PRODUCTION: Create tag 'v*.*.*'"
-                            echo "=========================================="
-                            currentBuild.result = 'SUCCESS'
-                            currentBuild.description = 'Skipped: No deploy trigger'
-                            env.SKIP_BUILD = 'true'
-                            return
-                        }
+                    // A tag is always deployed: somebody asked for it
+                    if (!env.TAG_NAME && running == env.SOURCE_ID) {
+                        currentBuild.description = 'Skipped: develop already runs this export'
+                        echo "Nothing to deploy: ${CONTAINER_NAME} already runs this export"
+                        return
                     }
 
                     env.ENVIRONMENT = environment
                     env.VERSION = version
-                    env.CONTAINER_NAME = "${PROJECT_NAME}-${environment}"
 
                     // Port mapping (adjust per project)
                     def ports = [develop: '2020', staging: '2021', production: '2022']
                     env.EXPOSED_PORT = ports[environment]
 
-                    echo "=========================================="
                     echo "Environment: ${ENVIRONMENT}"
                     echo "Version: ${VERSION}"
                     echo "Container: ${CONTAINER_NAME}"
                     echo "Port: ${EXPOSED_PORT}"
-                    echo "=========================================="
-                }
-            }
-        }
-
-        stage('Verify Pre-built Export') {
-            when {
-                expression { env.SKIP_BUILD != 'true' }
-            }
-            steps {
-                script {
-                    // Verify the export exists for this environment
-                    def exportPath = ".kobweb-export/${ENVIRONMENT}"
-                    def startShPath = "${exportPath}/.kobweb/server/start.sh"
-
-                    echo "Verifying export at: ${exportPath}"
-                    echo "Checking for: ${startShPath}"
-
-                    if (!fileExists(startShPath)) {
-                        // Enhanced error message with diagnostics
-                        def errorMsg = """
-                            ================================================================================
-                            ERROR: Pre-built Kobweb export not found or incorrectly structured!
-                            ================================================================================
-
-                            Expected file: ${startShPath}
-                            Environment: ${ENVIRONMENT}
-
-                            Directory structure check:
-                        """
-
-                        echo errorMsg
-
-                        // Show what actually exists
-                        if (fileExists(exportPath)) {
-                            echo "Export directory exists, but structure is wrong:"
-                            sh "ls -laR ${exportPath}"
-                        } else {
-                            echo "Export directory does NOT exist: ${exportPath}"
-                            sh "ls -la .kobweb-export/ || echo 'No .kobweb-export directory found!'"
-                        }
-
-                        def solution = """
-
-                            Required directory structure:
-                            .kobweb-export/
-                              ${ENVIRONMENT}/
-                                .kobweb/          ← This parent directory is REQUIRED
-                                  server/
-                                    start.sh
-                                  site/
-                                  conf.yaml
-                                BUILD_INFO.txt
-
-                            Troubleshooting steps:
-                            1. Check GitHub Actions workflow ran successfully
-                            2. Verify the export was committed to the repository
-                            3. Ensure you're on the correct branch/tag for ${ENVIRONMENT}
-                            4. Verify GitHub Actions uses: cp -r site/.kobweb \${{ env.EXPORT_DIR }}/
-                               (NOT: cp -r site/.kobweb/* which loses the parent folder)
-
-                            ================================================================================
-                        """
-
-                        error(solution)
-                    }
-
-                    // Verify additional critical files
-                    def requiredFiles = [
-                        "${exportPath}/.kobweb/server/start.sh",
-                        "${exportPath}/.kobweb/server/server.jar",
-                        "${exportPath}/.kobweb/site/system/index.html"
-                    ]
-
-                    requiredFiles.each { file ->
-                        if (!fileExists(file)) {
-                            echo "WARNING: Expected file missing: ${file}"
-                        }
-                    }
-
-                    // Display build info if available
-                    if (fileExists("${exportPath}/BUILD_INFO.txt")) {
-                        def buildInfo = readFile("${exportPath}/BUILD_INFO.txt")
-                        echo """
-                            ================================================================================
-                            Pre-built Export Information:
-                            ================================================================================
-                            ${buildInfo}
-                            ================================================================================
-                        """
-                    }
-
-                    echo "✓ Pre-built export structure verified for ${ENVIRONMENT}"
+                    sh 'cat ".kobweb-export/$ENVIRONMENT/BUILD_INFO.txt" || true'
                 }
             }
         }
 
         stage('Build Docker Image') {
-            when {
-                expression { env.SKIP_BUILD != 'true' }
-            }
+            when { expression { env.ENVIRONMENT } }
             steps {
                 script {
-                    echo "Building lightweight Docker image using pre-built export..."
+                    // Stops here when the export is missing or incomplete: the Dockerfile checks it
+                    sh "docker build --build-arg ENVIRONMENT=${ENVIRONMENT} -t ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION} ."
 
-                    // Build using the optimized Dockerfile
-                    // No heavy build process - just copying pre-built files
-                    sh """
-                        docker build \
-                          --build-arg ENVIRONMENT=${ENVIRONMENT} \
-                          --build-arg KOBWEB_EXPORT_DIR=.kobweb-export \
-                          -t ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION} \
-                          .
-                    """
-
-                    // Tag with 'latest' for the environment
+                    // Tag as latest for the environment
                     sh "docker tag ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION} ${PROJECT_NAME}-${ENVIRONMENT}:latest"
-
-                    echo "✓ Docker image built in seconds (no compilation needed)"
-                }
-            }
-        }
-
-        stage('Stop Old Container') {
-            when {
-                expression { env.SKIP_BUILD != 'true' }
-            }
-            steps {
-                script {
-                    sh """
-                        docker stop ${CONTAINER_NAME} || true
-                        docker rm ${CONTAINER_NAME} || true
-                    """
                 }
             }
         }
 
         stage('Deploy Container') {
-            when {
-                expression { env.SKIP_BUILD != 'true' }
-            }
+            when { expression { env.ENVIRONMENT } }
             steps {
-                script {
-                    sh """
-                        docker run -d \\
-                          --name ${CONTAINER_NAME} \\
-                          --network ${DOCKER_NETWORK} \\
-                          -p 127.0.0.1:${EXPOSED_PORT}:8081 \\
-                          --restart unless-stopped \\
-                          --memory="512m" \\
-                          --memory-reservation="256m" \\
-                          --cpus="0.3" \\
-                          ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION}
-                    """
-
-                    echo "✓ Container deployed with minimal resource footprint"
+                // Starts the new version, waits until it answers, and puts the previous version back when it doesn't
+                withEnv(["IMAGE=${PROJECT_NAME}-${ENVIRONMENT}:${VERSION}"]) {
+                    sh './ci/deploy.sh'
                 }
             }
         }
 
         stage('Cleanup Old Images') {
-            when {
-                expression { env.SKIP_BUILD != 'true' }
-            }
+            when { expression { env.ENVIRONMENT } }
             steps {
                 script {
-                    // Keep only the last 3 images per environment
+                    // Keep only the last 3 versions per environment
                     sh """
-                        docker images ${PROJECT_NAME}-${ENVIRONMENT} --format '{{.ID}} {{.CreatedAt}}' | \\
-                        sort -k2 -r | \\
+                        docker images ${PROJECT_NAME}-${ENVIRONMENT} --format '{{.CreatedAt}}|{{.Repository}}:{{.Tag}}' | \\
+                        grep -v -e ':latest\$' -e '<none>' | \\
+                        sort -r | \\
                         tail -n +4 | \\
-                        awk '{print \$1}' | \\
+                        cut -d'|' -f2 | \\
                         xargs -r docker rmi || true
                     """
                     // Rebuilds and build steps leave images without a name. Remove the unused ones
@@ -316,51 +126,16 @@ pipeline {
     post {
         success {
             script {
-                if (env.SKIP_BUILD == 'true') {
-                    echo "✓ Build skipped successfully"
-                    echo "Reason: ${currentBuild.description ?: 'No deployment trigger'}"
-                } else if (env.ENVIRONMENT) {
-                    echo "✓ Deployment successful for ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION}"
-                    echo "Access at: http://localhost:${EXPOSED_PORT}"
-                    echo ""
-                    echo "Build time dramatically reduced - no Gradle/Kobweb compilation on server!"
-                } else {
-                    echo "✓ Build completed successfully"
+                if (env.ENVIRONMENT) {
+                    echo "✓ Deployment successful: ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION}"
                 }
             }
         }
         failure {
-            script {
-                if (env.ENVIRONMENT) {
-                    echo "✗ Deployment failed for ${PROJECT_NAME}-${ENVIRONMENT}:${VERSION}"
-                    // Optionally rollback to previous image
-                    try {
-                        sh """
-                            # Try to restart the previous container
-                            PREVIOUS_IMAGE=\$(docker images ${PROJECT_NAME}-${ENVIRONMENT} --format '{{.ID}}' | sed -n '2p')
-                            if [ -n "\$PREVIOUS_IMAGE" ]; then
-                                echo "Attempting rollback to previous image..."
-                                docker run -d \\
-                                  --name ${CONTAINER_NAME} \\
-                                  --network ${DOCKER_NETWORK} \\
-                                  -p 127.0.0.1:${EXPOSED_PORT}:8081 \\
-                                  --restart unless-stopped \\
-                                  --memory="512m" \\
-                                  --memory-reservation="256m" \\
-                                  --cpus="0.3" \\
-                                  \$PREVIOUS_IMAGE
-                            fi
-                        """
-                    } catch (Exception e) {
-                        echo "Rollback failed: ${e.message}"
-                    }
-                } else {
-                    echo "✗ Build failed"
-                }
-            }
+            echo "✗ Failed: ${env.TAG_NAME ?: env.BRANCH_NAME}"
         }
         always {
-            // Clean workspace but preserve .git for future builds
+            // Clean the workspace, but keep .git: with the exports in it, a new clone takes long
             cleanWs(deleteDirs: true, patterns: [[pattern: '.git/**', type: 'EXCLUDE']])
         }
     }

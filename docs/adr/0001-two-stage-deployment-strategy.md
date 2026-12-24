@@ -13,7 +13,7 @@ Running builds directly on the server would mean slow deployments, production ri
 Separate build and deploy into two distinct stages:
 
 1. **GitHub Actions** handles all compilation (`kobweb export`). Runs on GitHub's cloud runners with the full toolchain. Produces a pre-built `.kobweb-export/{environment}/` directory and commits it to the repository via an auto-merging PR.
-2. **Jenkins** handles deployment only. Detects changes to `.kobweb-export/**`, pulls the pre-built artifact, builds a minimal Docker image, and restarts the container. The full deploy takes ~30 seconds.
+2. **Jenkins** handles deployment only. Compares `.kobweb-export/{environment}/` with what is running, pulls the pre-built artifact, builds a minimal Docker image, and restarts the container. The full deploy takes ~30 seconds.
 
 CI (pull request validation) uses a "smart skip": if only `.kobweb-export/**` files changed, it skips the lint and build jobs so deployment PRs don't block on re-checking already-validated code.
 
@@ -23,4 +23,4 @@ CI (pull request validation) uses a "smart skip": if only `.kobweb-export/**` fi
 - Rollback is simple: point Jenkins at a previous commit's export.
 - The repository grows by ~10–50 MB per environment per build (accepted trade-off; only the latest export per environment is kept live).
 - Deployment depends on GitHub Actions availability for the build phase (acceptable for this use case).
-- Jenkins currently polls for changes (a fixed interval); there is no push webhook configured. Staging and production deployments are additionally gated by a version tag (`staging-vX.X.X` / `vX.X.X`).
+- A push to GitHub starts Jenkins right away, through a GitHub App. Staging and production deployments are additionally gated by a version tag (`staging-vX.X.X` / `vX.X.X`).
